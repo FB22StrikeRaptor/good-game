@@ -1,7 +1,13 @@
-# Local market, macro, SEC EDGAR & feature caches
+# Local market, macro, SEC EDGAR & trained weight caches (saved permanently on local disk)
 data/
 models/
-experiments/
+
+# Inside experiments/, keep configs, metrics, $10k tables, registry & plain-English conclusions tracked;
+# only exclude heavy per-day Parquet/binary arrays and massive raw trade CSVs from git bloat
+experiments/runs/**/*.parquet
+experiments/runs/**/*.pt
+experiments/runs/**/*.pkl
+experiments/runs/**/trades_episodes.csv
 
 # Python bytecode & test caches
 __pycache__/
