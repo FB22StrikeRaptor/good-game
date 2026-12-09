@@ -1,0 +1,57 @@
+ticker,company,gics_sector,peer_cluster,dividend_status,history_start_verified,selection_rationale
+KO,The Coca-Cola Company,Consumer Staples,BEVERAGES,Dividend King / Aristocrat,1995-01-03,Anchor blue-chip beverage giant; core relative-value pair with PEP
+PEP,PepsiCo Inc.,Consumer Staples,BEVERAGES,Dividend King / Aristocrat,1995-01-03,Anchor beverage & snacks giant; primary economic substitute for KO
+BF-B,Brown-Forman Corporation,Consumer Staples,BEVERAGES,Dividend Aristocrat,1995-01-03,Long-lived global spirits & beverages Aristocrat expanding beverages cluster
+PG,The Procter & Gamble Company,Consumer Staples,HOUSEHOLD_PERSONAL,Dividend King / Aristocrat,1995-01-03,Anchor global household & personal care bellwether
+CL,Colgate-Palmolive Company,Consumer Staples,HOUSEHOLD_PERSONAL,Dividend King / Aristocrat,1995-01-03,Defensive oral & personal care peer to PG with high earnings stability
+KMB,Kimberly-Clark Corporation,Consumer Staples,HOUSEHOLD_PERSONAL,Dividend King / Aristocrat,1995-01-03,Essential paper & personal care peer for household staples rotation
+CLX,The Clorox Company,Consumer Staples,HOUSEHOLD_PERSONAL,Dividend Aristocrat,1995-01-03,Cleaning & consumer staples Aristocrat with strong mean-reversion cycles
+CHD,Church & Dwight Co. Inc.,Consumer Staples,HOUSEHOLD_PERSONAL,Dividend Aristocrat,1995-01-03,High-consistency household brands peer to PG/CL/CLX
+GIS,General Mills Inc.,Consumer Staples,PACKAGED_FOOD_DIST,Long-Lived Blue-Chip,1995-01-03,125+ year uninterrupted dividend payer; defensive packaged food anchor
+HSY,The Hershey Company,Consumer Staples,PACKAGED_FOOD_DIST,Long-Lived Blue-Chip,1995-01-03,Dominant confectionery moat with cyclical cocoa-cost mean reversion
+HRL,Hormel Foods Corporation,Consumer Staples,PACKAGED_FOOD_DIST,Dividend King / Aristocrat,1995-01-03,Protein & packaged food Aristocrat providing realistic drawdown diversity
+MKC,McCormick & Company Inc.,Consumer Staples,PACKAGED_FOOD_DIST,Dividend Aristocrat,1995-01-03,Global flavorings & spices Aristocrat with defensive demand profile
+SJM,The J. M. Smucker Company,Consumer Staples,PACKAGED_FOOD_DIST,Dividend Aristocrat,1995-01-03,Packaged foods & pet snacks Aristocrat for food-cluster relative value
+SYY,Sysco Corporation,Consumer Staples,PACKAGED_FOOD_DIST,Dividend King / Aristocrat,1995-01-03,Dominant US foodservice distributor bridging staples and away-from-home demand
+WMT,Walmart Inc.,Consumer Staples,DEFENSIVE_RETAIL_QSR,Dividend King / Aristocrat,1995-01-03,Anchor defensive retail & grocery giant; strong recession resilience
+TGT,Target Corporation,Consumer Staples,DEFENSIVE_RETAIL_QSR,Dividend King / Aristocrat,1995-01-03,Direct big-box retail peer to WMT with wider swing mean-reversion amplitude
+COST,Costco Wholesale Corporation,Consumer Staples,DEFENSIVE_RETAIL_QSR,Long-Lived Blue-Chip,1995-01-03,Membership-fee warehouse club compounding leader; high-liquidity retail peer
+MCD,McDonald's Corporation,Consumer Discretionary,DEFENSIVE_RETAIL_QSR,Dividend Aristocrat,1995-01-03,Global franchise QSR defensive icon with bond-like royalty cash flows
+LOW,Lowe's Companies Inc.,Consumer Discretionary,DEFENSIVE_RETAIL_QSR,Dividend King / Aristocrat,1995-01-03,Home improvement duopoly Aristocrat paired directly with HD
+HD,The Home Depot Inc.,Consumer Discretionary,DEFENSIVE_RETAIL_QSR,Long-Lived Blue-Chip,1995-01-03,Home improvement duopoly leader; tight economic pair with LOW
+JNJ,Johnson & Johnson,Health Care,PHARMA_HEALTH_DIST,Dividend King / Aristocrat,1995-01-03,AAA-rated diversified healthcare anchor (includes 2023 Kenvue spinoff test case)
+MRK,Merck & Co. Inc.,Health Care,PHARMA_HEALTH_DIST,Long-Lived Blue-Chip,1995-01-03,Large-cap pharma blue-chip with distinct pipeline-driven dispersion vs JNJ
+LLY,Eli Lilly and Company,Health Care,PHARMA_HEALTH_DIST,Long-Lived Blue-Chip,1995-01-03,Long-lived pharma leader testing concentration caps and trend-following capture
+CAH,Cardinal Health Inc.,Health Care,PHARMA_HEALTH_DIST,Dividend Aristocrat,1995-01-03,Defensive pharmaceutical distributor Aristocrat balancing pharma innovators
+ABT,Abbott Laboratories,Health Care,MEDTECH_DEVICES,Dividend King / Aristocrat,1995-01-03,Diversified diagnostics & medical devices Aristocrat
+MDT,Medtronic plc,Health Care,MEDTECH_DEVICES,Dividend Aristocrat,1995-01-03,Global medical devices Aristocrat paired closely with ABT and BDX
+BDX,Becton Dickinson and Company,Health Care,MEDTECH_DEVICES,Dividend King / Aristocrat,1995-01-03,Essential hospital consumables & medtech Aristocrat
+WST,West Pharmaceutical Services,Health Care,MEDTECH_DEVICES,Dividend Aristocrat,1995-01-03,Injectable packaging Aristocrat adding high-quality healthcare dispersion
+EMR,Emerson Electric Co.,Industrials,MULTI_INDUSTRIAL,Dividend King / Aristocrat,1995-01-03,Industrial automation Aristocrat anchoring multi-industrial peer group
+ITW,Illinois Tool Works Inc.,Industrials,MULTI_INDUSTRIAL,Dividend King / Aristocrat,1995-01-03,High-margin diversified manufacturer; strong quality peer to EMR/DOV
+DOV,Dover Corporation,Industrials,MULTI_INDUSTRIAL,Dividend King / Aristocrat,1995-01-03,Long-lived industrial equipment Aristocrat for peer switching
+GWW,W.W. Grainger Inc.,Industrials,MULTI_INDUSTRIAL,Dividend King / Aristocrat,1995-01-03,MRO industrial distribution Aristocrat with durable pricing power
+SWK,Stanley Black & Decker Inc.,Industrials,MULTI_INDUSTRIAL,Dividend King / Aristocrat,1995-01-03,Tools & hardware Aristocrat providing real cyclical-drawdown realism inside primary set
+CAT,Caterpillar Inc.,Industrials,INDUSTRIAL_SUPPLY_RAIL,Dividend Aristocrat,1995-01-03,Heavy equipment global bellwether; macro-regime & industrial trend proxy
+GD,General Dynamics Corporation,Industrials,INDUSTRIAL_SUPPLY_RAIL,Dividend Aristocrat,1995-01-03,Defense & aerospace Aristocrat with counter-cyclical government backlog
+GPC,Genuine Parts Company,Industrials,INDUSTRIAL_SUPPLY_RAIL,Dividend King / Aristocrat,1995-01-03,Automotive & industrial replacement parts Aristocrat with steady cash flows
+FAST,Fastenal Company,Industrials,INDUSTRIAL_SUPPLY_RAIL,Dividend Aristocrat,1995-01-03,Industrial fasteners distributor Aristocrat paired with GWW/GPC
+UNP,Union Pacific Corporation,Industrials,INDUSTRIAL_SUPPLY_RAIL,Long-Lived Blue-Chip,1995-01-03,Premier Class I freight railroad blue-chip with irreplaceable network moat
+SHW,The Sherwin-Williams Company,Materials,MATERIALS_CHEMICALS,Dividend Aristocrat,1995-01-03,Coatings & paint Aristocrat paired directly with PPG
+PPG,PPG Industries Inc.,Materials,MATERIALS_CHEMICALS,Dividend King / Aristocrat,1995-01-03,Global coatings & specialty materials Aristocrat; direct substitute to SHW
+APD,Air Products and Chemicals Inc.,Materials,MATERIALS_CHEMICALS,Dividend Aristocrat,1995-01-03,Industrial gases Aristocrat with long-term take-or-pay contracts
+ECL,Ecolab Inc.,Materials,MATERIALS_CHEMICALS,Dividend Aristocrat,1995-01-03,Water hygiene & sanitation Aristocrat bridging staples and specialty chemicals
+NEE,NextEra Energy Inc.,Utilities,REGULATED_UTILITIES,Dividend Aristocrat,1995-01-03,Regulated electric utility + renewables leader; rate-regime bellwether
+ED,Consolidated Edison Inc.,Utilities,REGULATED_UTILITIES,Dividend King / Aristocrat,1995-01-03,Ultra-low-beta NY regulated utility Aristocrat
+ATO,Atmos Energy Corporation,Utilities,REGULATED_UTILITIES,Dividend Aristocrat,1995-01-03,Pure-play regulated natural gas utility Aristocrat
+SO,The Southern Company,Utilities,REGULATED_UTILITIES,Long-Lived Blue-Chip,1995-01-03,Large-cap regulated Southeast electric utility; tight peer to DUK/ED
+DUK,Duke Energy Corporation,Utilities,REGULATED_UTILITIES,Long-Lived Blue-Chip,1995-01-03,Major regulated electric utility; direct relative-value substitute to SO/ED
+CB,Chubb Limited,Financials,INSURANCE_FIN_DATA,Dividend Aristocrat,1995-01-03,Global P&C insurance Aristocrat benefiting from higher-rate environments
+AFL,Aflac Incorporated,Financials,INSURANCE_FIN_DATA,Dividend Aristocrat,1995-01-03,Supplemental insurance Aristocrat with low correlation to consumer staples
+CINF,Cincinnati Financial Corp.,Financials,INSURANCE_FIN_DATA,Dividend King / Aristocrat,1995-01-03,P&C insurance Aristocrat paired with CB/AFL
+SPGI,S&P Global Inc.,Financials,INSURANCE_FIN_DATA,Dividend King / Aristocrat,1995-01-03,Credit ratings & market indices moat Aristocrat
+XOM,Exxon Mobil Corporation,Energy,INTEGRATED_ENERGY,Dividend Aristocrat,1995-01-03,Integrated energy Aristocrat; essential inflation hedge & pair with CVX
+CVX,Chevron Corporation,Energy,INTEGRATED_ENERGY,Dividend Aristocrat,1995-01-03,Integrated energy Aristocrat; tightest economic duopoly pair with XOM
+ADP,Automatic Data Processing Inc.,Industrials,ENTERPRISE_SERVICES,Dividend King / Aristocrat,1995-01-03,Payroll & HR SaaS Aristocrat with interest-rate float tailwind
+CTAS,Cintas Corporation,Industrials,ENTERPRISE_SERVICES,Dividend Aristocrat,1995-01-03,Recurring corporate uniform & facility services Aristocrat
+IBM,International Business Machines,Information Technology,ENTERPRISE_SERVICES,Dividend Aristocrat,1995-01-03,Legacy enterprise tech & consulting Aristocrat with mature dividend profile

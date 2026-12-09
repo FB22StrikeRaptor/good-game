@@ -1,0 +1,1024 @@
+{
+  "generated_at_utc": "2026-12-09T15:35:42.652543+00:00",
+  "overall_status": "PASS",
+  "failure_count": 0,
+  "failures": [],
+  "environment": {
+    "in_good_game_env": true,
+    "conda_default_env": "good-game",
+    "python_executable": "C:\\Users\\Saulius\\anaconda3\\envs\\good-game\\python.exe",
+    "sys_prefix": "C:\\Users\\Saulius\\anaconda3\\envs\\good-game",
+    "python_version": "3.12.16",
+    "os": "Windows 11 (10.0.26300)",
+    "cpu_physical_cores": 16,
+    "cpu_logical_threads": 24,
+    "ram_total_gb": 127.75,
+    "gpu": {
+      "detected": true,
+      "name": "NVIDIA GeForce RTX 5090",
+      "vram_mib": 32607,
+      "vram_gb": 31.84,
+      "driver_version": "610.88",
+      "cuda_driver_version": "13.3"
+    },
+    "installed_key_packages": {
+      "yfinance": "1.8.0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "requests": "2.34.2",
+      "psutil": "7.2.2"
+    }
+  },
+  "universe_metadata": {
+    "primary_count": 56,
+    "primary_peer_clusters": 13,
+    "primary_gics_sectors": 9,
+    "stress_count": 15,
+    "combined_pooled_count": 71
+  },
+  "equities_yfinance": {
+    "counts": {
+      "primary_expected": 56,
+      "primary_ok": 56,
+      "stress_expected": 15,
+      "stress_ok": 15,
+      "benchmarks_expected": 8,
+      "benchmarks_ok": 8
+    },
+    "global_date_min": "1995-01-03",
+    "global_date_max": "2026-12-08",
+    "corporate_actions_audit": {
+      "KO": {
+        "ok": true,
+        "rows": 8037,
+        "dividend_events": 129,
+        "split_events": 2,
+        "dual_ledger_diff_bps_yr": 0.32
+      },
+      "PEP": {
+        "ok": true,
+        "rows": 8037,
+        "dividend_events": 129,
+        "split_events": 1,
+        "dual_ledger_diff_bps_yr": 0.34
+      },
+      "JNJ": {
+        "ok": true,
+        "rows": 8037,
+        "dividend_events": 128,
+        "split_events": 2,
+        "dual_ledger_diff_bps_yr": 0.53
+      },
+      "MMM": {
+        "ok": true,
+        "rows": 8037,
+        "dividend_events": 129,
+        "split_events": 2,
+        "dual_ledger_diff_bps_yr": -0.16
+      },
+      "GE": {
+        "ok": true,
+        "rows": 8037,
+        "dividend_events": 128,
+        "split_events": 6,
+        "dual_ledger_diff_bps_yr": 0.1
+      }
+    },
+    "tickers": {
+      "primary": {
+        "KO": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 16084250.0
+        },
+        "PEP": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 7859350.0
+        },
+        "BF-B": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 3033400.0
+        },
+        "PG": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 9139150.0
+        },
+        "CL": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 5351700.0
+        },
+        "KMB": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 4588500.0
+        },
+        "CLX": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2359750.0
+        },
+        "CHD": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1944900.0
+        },
+        "GIS": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 8663500.0
+        },
+        "HSY": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1698400.0
+        },
+        "HRL": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 4527750.0
+        },
+        "MKC": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 3553200.0
+        },
+        "SJM": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1481700.0
+        },
+        "SYY": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 3333000.0
+        },
+        "WMT": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 20760050.0
+        },
+        "TGT": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 4597700.0
+        },
+        "COST": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2129600.0
+        },
+        "MCD": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 4058350.0
+        },
+        "LOW": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2884300.0
+        },
+        "HD": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 4277150.0
+        },
+        "JNJ": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 7528700.0
+        },
+        "MRK": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 9682650.0
+        },
+        "LLY": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2712800.0
+        },
+        "CAH": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1764250.0
+        },
+        "ABT": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 9346150.0
+        },
+        "MDT": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 8461950.0
+        },
+        "BDX": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2085350.0
+        },
+        "WST": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 711750.0
+        },
+        "EMR": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2705950.0
+        },
+        "ITW": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1248650.0
+        },
+        "DOV": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1075700.0
+        },
+        "GWW": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 251750.0
+        },
+        "SWK": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1650250.0
+        },
+        "CAT": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2664450.0
+        },
+        "GD": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1208600.0
+        },
+        "GPC": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1274100.0
+        },
+        "FAST": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 6924750.0
+        },
+        "UNP": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2755500.0
+        },
+        "SHW": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1775750.0
+        },
+        "PPG": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1700600.0
+        },
+        "APD": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1153200.0
+        },
+        "ECL": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1315800.0
+        },
+        "NEE": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 10010150.0
+        },
+        "ED": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2086400.0
+        },
+        "ATO": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1041950.0
+        },
+        "SO": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 5419150.0
+        },
+        "DUK": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 3798400.0
+        },
+        "CB": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1618150.0
+        },
+        "AFL": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2003400.0
+        },
+        "CINF": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 614200.0
+        },
+        "SPGI": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1856092.0
+        },
+        "XOM": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 15542350.0
+        },
+        "CVX": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 8855800.0
+        },
+        "ADP": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2449450.0
+        },
+        "CTAS": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1909000.0
+        },
+        "IBM": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 5372400.0
+        }
+      },
+      "stress": {
+        "MMM": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 3213200.0
+        },
+        "T": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 41304550.0
+        },
+        "VFC": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 6872750.0
+        },
+        "GE": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 4599350.0
+        },
+        "INTC": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 103355900.0
+        },
+        "PFE": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 37109850.0
+        },
+        "BMY": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 10821800.0
+        },
+        "CVS": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 7663650.0
+        },
+        "BA": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 6272650.0
+        },
+        "CPB": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 7121900.0
+        },
+        "CAG": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 12474350.0
+        },
+        "WHR": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2459350.0
+        },
+        "HAS": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1709400.0
+        },
+        "F": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 49038450.0
+        },
+        "XRX": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 3224050.0
+        }
+      },
+      "benchmarks": {
+        "SPY": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8037,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 55153600.0
+        },
+        "NOBL": {
+          "ok": true,
+          "first_date": "2013-10-10",
+          "last_date": "2026-12-08",
+          "rows": 3310,
+          "missing_post_2000": 3464,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 1149700.0
+        },
+        "XLP": {
+          "ok": true,
+          "first_date": "1998-12-22",
+          "last_date": "2026-12-08",
+          "rows": 7033,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 13186600.0
+        },
+        "XLV": {
+          "ok": true,
+          "first_date": "1998-12-22",
+          "last_date": "2026-12-08",
+          "rows": 7033,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 10723900.0
+        },
+        "XLU": {
+          "ok": true,
+          "first_date": "1998-12-22",
+          "last_date": "2026-12-08",
+          "rows": 7033,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 21942200.0
+        },
+        "TLT": {
+          "ok": true,
+          "first_date": "2002-07-30",
+          "last_date": "2026-12-08",
+          "rows": 6130,
+          "missing_post_2000": 644,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 31266200.0
+        },
+        "SHV": {
+          "ok": true,
+          "first_date": "2007-01-11",
+          "last_date": "2026-12-08",
+          "rows": 5009,
+          "missing_post_2000": 1765,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 2683400.0
+        },
+        "^VIX": {
+          "ok": true,
+          "first_date": "1995-01-03",
+          "last_date": "2026-12-08",
+          "rows": 8040,
+          "missing_post_2000": 0,
+          "non_positive_prices": 0,
+          "ohlc_integrity_flags": 0,
+          "median_daily_volume_last_252d": 0.0
+        }
+      }
+    },
+    "failures": []
+  },
+  "macro_fred": {
+    "expected": 9,
+    "ok_count": 9,
+    "series": {
+      "DTB3": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 18223,
+        "first_valid_date": "1954-01-04",
+        "last_valid_date": "2026-12-07",
+        "last_value": "4.26"
+      },
+      "DGS3MO": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 11315,
+        "first_valid_date": "1981-09-01",
+        "last_valid_date": "2026-12-07",
+        "last_value": "4.37"
+      },
+      "DGS10": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 16217,
+        "first_valid_date": "1962-01-02",
+        "last_valid_date": "2026-12-07",
+        "last_value": "5.01"
+      },
+      "DGS2": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 12625,
+        "first_valid_date": "1976-06-01",
+        "last_valid_date": "2026-12-07",
+        "last_value": "4.79"
+      },
+      "T10Y2Y": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 12626,
+        "first_valid_date": "1976-06-01",
+        "last_valid_date": "2026-12-08",
+        "last_value": "0.18"
+      },
+      "T10Y3M": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 11235,
+        "first_valid_date": "1982-01-04",
+        "last_valid_date": "2026-12-08",
+        "last_value": "0.64"
+      },
+      "BAA10Y": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 10232,
+        "first_valid_date": "1986-01-02",
+        "last_valid_date": "2026-12-07",
+        "last_value": "1.56"
+      },
+      "VIXCLS": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 9334,
+        "first_valid_date": "1990-01-02",
+        "last_valid_date": "2026-12-08",
+        "last_value": "21.83"
+      },
+      "USEPUINDXD": {
+        "ok": true,
+        "status_code": 200,
+        "valid_rows": 15316,
+        "first_valid_date": "1985-01-01",
+        "last_valid_date": "2026-12-07",
+        "last_value": "500.67"
+      }
+    },
+    "failures": []
+  },
+  "sec_edgar": {
+    "ok": true,
+    "endpoints": {
+      "company_tickers": {
+        "ok": true,
+        "status_code": 200,
+        "bytes": 791148,
+        "mapped_entities_count": 10338,
+        "universe_71_mapped_count": 71,
+        "unmapped_tickers": []
+      },
+      "ko_submissions": {
+        "ok": true,
+        "status_code": 200,
+        "bytes": 158679,
+        "entity_name": "COCA COLA CO",
+        "recent_filings_count": 1000,
+        "archive_files_count": 2,
+        "latest_filing_date": "2026-12-03",
+        "latest_form": "3"
+      },
+      "ko_companyfacts": {
+        "ok": true,
+        "status_code": 200,
+        "bytes": 5206922,
+        "entity_name": "COCA COLA CO",
+        "us_gaap_tag_count": 724,
+        "point_in_time_filed_field_present": true
+      }
+    },
+    "predecessor_cik_stitching": {
+      "XOM": {
+        "ok": true,
+        "predecessor_cik": "0000034088",
+        "entity_name": "EXXON MOBIL CORP",
+        "oldest_filing": "1994-03-04"
+      },
+      "MDT": {
+        "ok": true,
+        "predecessor_cik": "0000064670",
+        "entity_name": "MEDTRONIC INC",
+        "oldest_filing": "1994-03-04"
+      },
+      "DUK": {
+        "ok": true,
+        "predecessor_cik": "0000030371",
+        "entity_name": "Duke Energy Carolinas, LLC",
+        "oldest_filing": "1994-02-14"
+      },
+      "XRX": {
+        "ok": true,
+        "predecessor_cik": "0000108772",
+        "entity_name": "XEROX CORP",
+        "oldest_filing": "1994-02-11"
+      }
+    },
+    "failures": []
+  }
+}
