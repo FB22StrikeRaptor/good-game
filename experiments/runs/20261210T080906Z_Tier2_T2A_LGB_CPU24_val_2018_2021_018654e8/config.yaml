@@ -1,0 +1,23 @@
+strategy_name: T2A_LGB_CPU24
+tier: Tier2
+family: ml_gbdt
+apply_overlay: true
+split_name: val_2018_2021
+role: candidate
+start_date: '2018-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  max_depth: 5
+  n_estimators: 180
+  learning_rate: 0.049191980105132524
+  reg_lambda: 6.04154725442635
+  min_child_samples: 250
+  colsample_bytree: 0.5606550110637738
+  w_horizon_20: 0.48597210926892526
+  k_top: 16
+  k_hold: 24
+  backend: lgb
+  seed: 42
+extra: {}

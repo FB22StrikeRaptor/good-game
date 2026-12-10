@@ -1,0 +1,26 @@
+tier: Tier3
+tuning_protocol:
+  cv_split: "dev_2000_2017 PurgedEmbargoedKFold(n_splits=5, horizon_days=20, embargo_days=5)"
+  optuna_trials_per_family: 20
+  ensemble_seeds: [42, 137, 256, 512, 1024]
+  parameter_cap_max: 250000
+  nested_wfo_tuning: false
+strategies:
+  T3A_Compact_TCN_GRU:
+    seq_len: 60
+    zero_stock_id_embeddings: true
+    search_space:
+      hidden_dim: [32, 48, 64]
+      dropout: [0.30, 0.50]
+      lr: [0.0008, 0.0025]
+      weight_decay: [0.01, 0.08]
+  T3B_CrossStock_PeerAttn:
+    seq_len: 60
+    zero_stock_id_embeddings: true
+    variable_n_cash_head: true
+    search_space:
+      d_model: [32, 48, 64]
+      dropout: [0.30, 0.50]
+      softmax_temp: [0.50, 1.30]
+      lambda_turn: [0.10, 0.80]
+      weight_decay: [0.01, 0.08]

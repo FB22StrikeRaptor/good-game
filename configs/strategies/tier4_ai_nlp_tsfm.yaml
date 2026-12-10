@@ -1,0 +1,24 @@
+tier: Tier4
+leakage_audit_protocol:
+  forbid_pre_cutoff_llm_backtest_claims: true
+  tier4_parquet: "data/features/panel_tier4_features_v1.parquet"
+  excluded_from_2000_2026_core_wfo: true
+strategies:
+  T4A_FinBERT_Overlay:
+    hf_model: "ProsusAI/finbert"
+    training_corpus_cutoff: "2018-12-31"
+    permitted_val_window: "2020-01-02 -> 2021-12-31"
+    permitted_oos_window: "2022-01-03 -> 2026-12-08 (evaluated in Cycle 6 only)"
+    veto_tone: -0.25
+    veto_delta: -0.15
+    tilt_strength: 0.25
+  T4B_ChronosT5_VolSizer:
+    hf_model: "amazon/chronos-t5-small"
+    release_date: "2024-02-21"
+    prospective_window: "2024-03-01 -> 2026-12-08 (standalone prospective diagnostic in Cycle 6)"
+    excluded_from_tier5_ensemble: true
+  T4B_Chronos2_VolSizer:
+    hf_model: "amazon/chronos-2"
+    release_date: "2025-10-30"
+    prospective_window: "2025-11-01 -> 2026-12-08 (standalone prospective diagnostic in Cycle 6)"
+    excluded_from_tier5_ensemble: true
