@@ -1,0 +1,14 @@
+{
+  "elapsed_sec": 545.9,
+  "tier4_rows": 97608,
+  "chronos_c2_populated": false,
+  "finbert_val_2020_2021": {
+    "EW56_sharpe": 0.8579,
+    "T1D_base_sharpe": 0.9639,
+    "T1D_base_cagr_pct": 10.78,
+    "T1D_base_max_dd_pct": -14.89,
+    "T4A_finbert_sharpe": 1.051,
+    "T4A_finbert_cagr_pct": 12.25,
+    "T4A_finbert_max_dd_pct": -14.68
+  }
+}

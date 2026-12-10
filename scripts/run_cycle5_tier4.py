@@ -10,6 +10,10 @@ Strict Vault Rule:
 
 from __future__ import annotations
 
+import os
+os.environ["HF_HUB_DISABLE_XET"] = "1"
+os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
+
 import json
 import sys
 import time

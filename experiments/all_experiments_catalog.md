@@ -1,6 +1,6 @@
 # Permanent Experiment Catalog (`good-game` — Phase 2)
 
-Total permanently archived runs: **205** (Benchmarks: **16** | Candidates: **81** | Plateau Diagnostics: **108** | Stress Tests: **0**).
+Total permanently archived runs: **207** (Benchmarks: **16** | Candidates: **83** | Plateau Diagnostics: **108** | Stress Tests: **0**).
 
 | Run ID | Tier | Strategy | Split | Role | CAGR | Sharpe | Sortino | MaxDD | Turnover | Med Hold | $10k IBKR End | Folder |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -209,3 +209,5 @@ Total permanently archived runs: **205** (Benchmarks: **16** | Candidates: **81*
 | `20261210T103029Z_Tier3_T3B_CrossStock_PeerAttn_wfo_dev_2008_2017_49b78b63` | `Tier3` | `T3B_CrossStock_PeerAttn` | `wfo_dev_2008_2017` | `candidate` | 7.17% | 0.989 | 0.090 | -14.35% | 530% | 11.0d | $18,632 | [conclusion](runs/20261210T103029Z_Tier3_T3B_CrossStock_PeerAttn_wfo_dev_2008_2017_49b78b63/conclusion.md) |
 | `20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_val_2018_2021_9eeaa3da` | `Tier3` | `T3B_CrossStock_PeerAttn` | `val_2018_2021` | `candidate` | 6.38% | 0.733 | 0.065 | -12.32% | 466% | 12.0d | $11,577 | [conclusion](runs/20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_val_2018_2021_9eeaa3da/conclusion.md) |
 | `20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_stitched_2008_2021_00b0c3d5` | `Tier3` | `T3B_CrossStock_PeerAttn` | `stitched_2008_2021` | `candidate` | 6.92% | 0.912 | 0.082 | -14.35% | 511% | 11.0d | $22,456 | [conclusion](runs/20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_stitched_2008_2021_00b0c3d5/conclusion.md) |
+| `20261210T111245Z_Tier1_T1D_Base_2020_2021_finbert_val_2020_2021_37d0d261` | `Tier1` | `T1D_Base_2020_2021` | `finbert_val_2020_2021` | `candidate` | 10.78% | 0.964 | 0.082 | -14.89% | 300% | 39.0d | $11,684 | [conclusion](runs/20261210T111245Z_Tier1_T1D_Base_2020_2021_finbert_val_2020_2021_37d0d261/conclusion.md) |
+| `20261210T111246Z_Tier4_T4A_FinBERT_Overlay_finbert_val_2020_2021_ab9d9400` | `Tier4` | `T4A_FinBERT_Overlay` | `finbert_val_2020_2021` | `candidate` | 12.25% | 1.051 | 0.091 | -14.68% | 341% | 38.5d | $12,680 | [conclusion](runs/20261210T111246Z_Tier4_T4A_FinBERT_Overlay_finbert_val_2020_2021_ab9d9400/conclusion.md) |

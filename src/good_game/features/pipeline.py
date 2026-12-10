@@ -106,6 +106,7 @@ def build_feature_panel(
     raw_close = _pivot("raw_close")
     raw_div = _pivot("raw_div")
     raw_regular_div = _pivot("raw_regular_div")
+    stock_splits = _pivot("stock_splits")
 
     idx = adj_close.index
     cols = adj_close.columns.tolist()
@@ -207,6 +208,7 @@ def build_feature_panel(
         "raw_close": raw_close,
         "raw_div": raw_div,
         "raw_regular_div": raw_regular_div,
+        "stock_splits": stock_splits,
     }
     all_feat_dfs.update(exec_dfs)
 

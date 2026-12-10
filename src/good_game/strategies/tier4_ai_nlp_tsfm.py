@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import os
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
 import re
 import time
 from pathlib import Path
@@ -178,7 +182,7 @@ def build_and_save_tier4_panel(
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained("ProsusAI/finbert")
-    fb_model = AutoModelForSequenceClassification.from_pretrained("ProsusAI/finbert").to(device)
+    fb_model = AutoModelForSequenceClassification.from_pretrained("ProsusAI/finbert", use_safetensors=True).to(device)
     fb_model.eval()
 
     label_map = {int(k): v.lower() for k, v in fb_model.config.id2label.items()}
@@ -301,7 +305,10 @@ def build_and_save_tier4_panel(
                     prediction_length=20,
                     quantile_levels=[0.1, 0.5, 0.9],
                 )
-            q2_np = quantiles2.float().cpu().numpy()
+            if isinstance(quantiles2, list):
+                q2_np = torch.stack([q.float().cpu() for q in quantiles2], dim=0).numpy()
+            else:
+                q2_np = quantiles2.float().cpu().numpy()
             if q2_np.ndim == 4:
                 q2_np = q2_np[:, 0, :, :]
             q2_mean = q2_np.mean(axis=1)

@@ -524,7 +524,17 @@ def main() -> int:
     # PHASE B: EXTEND FROZEN WFO MODELS TO 2022..2026 & SAVE CHAMPION ARTIFACTS
     # =========================================================================
     print("\n[Cycle 6] PHASE B: Extending frozen annual WFO refits (2022..2026) & saving `models/champion/`...", flush=True)
-    t2_full, t3_full = _extend_tier2_tier3_wfo_2022_2026(full_panel_56, macro_df, t2_2021, t3_2021, best_t2, best_t3)
+    CHAMPION_DIR.mkdir(parents=True, exist_ok=True)
+    ext_cache_pkl = CHAMPION_DIR / "extended_wfo_2008_2026.pkl"
+    if ext_cache_pkl.exists():
+        print("  -> Loading cached frozen 2008..2026 WFO models from models/champion/extended_wfo_2008_2026.pkl...", flush=True)
+        with ext_cache_pkl.open("rb") as fh:
+            ext_saved = pickle.load(fh)
+        t2_full, t3_full = ext_saved["t2_full"], ext_saved["t3_full"]
+    else:
+        t2_full, t3_full = _extend_tier2_tier3_wfo_2022_2026(full_panel_56, macro_df, t2_2021, t3_2021, best_t2, best_t3)
+        with ext_cache_pkl.open("wb") as fh:
+            pickle.dump({"t2_full": t2_full, "t3_full": t3_full}, fh)
 
     full_candidates_map: dict[str, BaseStrategy] = {
         "T1A_MR_TrendFilter": T1A_MR_TrendFilter(),
@@ -911,7 +921,7 @@ def main() -> int:
         raw_open=panel_wfo["raw_open"].unstack("ticker").reindex(index=dts_wfo, columns=tkrs_wfo),
         raw_close=panel_wfo["raw_close"].unstack("ticker").reindex(index=dts_wfo, columns=tkrs_wfo),
         raw_div=panel_wfo["raw_div"].unstack("ticker").reindex(index=dts_wfo, columns=tkrs_wfo),
-        stock_splits=pd.DataFrame(0.0, index=dts_wfo, columns=tkrs_wfo),
+        stock_splits=panel_wfo["stock_splits"].unstack("ticker").reindex(index=dts_wfo, columns=tkrs_wfo),
         rf_daily=macro_df["rf_daily"].reindex(dts_wfo).fillna(0.0),
         initial_nav_usd=100000.0,
     )
