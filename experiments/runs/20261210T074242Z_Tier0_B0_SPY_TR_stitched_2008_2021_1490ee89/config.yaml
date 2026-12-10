@@ -1,0 +1,13 @@
+strategy_name: B0_SPY_TR
+tier: Tier0
+family: benchmark
+apply_overlay: false
+split_name: stitched_2008_2021
+role: benchmark
+start_date: '2008-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  etf_ticker: SPY
+extra: {}

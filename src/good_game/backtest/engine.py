@@ -613,6 +613,9 @@ class BacktestEngine:
         }
 
         # Parallel Real-World $10,000.00 USD Interactive Brokers (IBKR Pro Tiered + Fractional + SHV Sweep)
+        # Note: Tier 0 56-stock benchmarks allocate 1/56 = $178.57 per stock on $10k, whereas active strategies
+        # enforce the $250 minimum rebalance ticket guard.
+        eff_min_ticket = 250.0 if strategy.apply_overlay else 25.0
         ibkr_res = simulate_ibkr_10k_account(
             target_weights_eod=sched_df,
             raw_open_df=raw_open_df,
@@ -626,6 +629,7 @@ class BacktestEngine:
             plan="tiered",
             fractional_shares=True,
             cash_mode="shv_sweep",
+            min_order_usd=eff_min_ticket,
         )
         metrics["ibkr_10k"] = {
             k: v for k, v in ibkr_res.items() if k not in ("nav_series", "yearly_df")

@@ -1,0 +1,14 @@
+strategy_name: B2_VT_EW56
+tier: Tier0
+family: benchmark
+apply_overlay: false
+split_name: stitched_2008_2021
+role: benchmark
+start_date: '2008-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  target_vol: 0.1
+  gross_no_trade_band: 0.025
+extra: {}
