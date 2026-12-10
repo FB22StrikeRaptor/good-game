@@ -1,0 +1,1446 @@
+{
+  "audit_script": "research/smart_dca_hold/verify_dca_data_and_priors.py",
+  "elapsed_seconds": 14.56,
+  "environment_and_preservation": {
+    "python_executable": "C:\\Users\\Saulius\\anaconda3\\envs\\good-game\\python.exe",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "gpu_capability": [
+      12,
+      0
+    ],
+    "gpu_vram_mib": 32606,
+    "cuda_matmul_checksum": 2065.493,
+    "phase1_phase2_artifacts_intact": true
+  },
+  "pre_oos_dataset_summary": {
+    "strict_pre_oos_cutoff_enforced": "2021-12-31",
+    "final_oos_2022_2026_touched": false,
+    "nyse_sessions_1995_2021": 6799,
+    "warmup_sessions_1995_1999": 1263,
+    "dev_sessions_2000_2017": 4528,
+    "val_sessions_2018_2021": 1008,
+    "primary_tickers_count": 56,
+    "stress_tickers_count": 15,
+    "core_kings_20_tickers": [
+      "KO",
+      "PEP",
+      "PG",
+      "CL",
+      "KMB",
+      "WMT",
+      "COST",
+      "MCD",
+      "HD",
+      "LOW",
+      "JNJ",
+      "ABT",
+      "BDX",
+      "ITW",
+      "EMR",
+      "GPC",
+      "GWW",
+      "SHW",
+      "ADP",
+      "AFL"
+    ],
+    "anchor_6_tickers": [
+      "KO",
+      "PEP",
+      "PG",
+      "JNJ",
+      "WMT",
+      "MCD"
+    ],
+    "shv_first_valid_date": "2007-01-11",
+    "nobl_first_valid_date": "2013-10-10",
+    "edgar_pit_filings_le_2021": 206108
+  },
+  "ibkr_commission_and_shv_sweep_audit": {
+    "monthly_500_ticket_sweep": [
+      {
+        "monthly_orders_k": 1,
+        "order_size_usd": 500.0,
+        "uncapped_min35_fee_usd": 0.35,
+        "uncapped_min35_pct_of_500": 0.07,
+        "ibkr_tiered_capped_comm_usd": 0.36,
+        "ibkr_slippage_2_5bps_usd": 0.125,
+        "ibkr_tiered_total_entry_friction_usd": 0.485,
+        "ibkr_tiered_total_entry_friction_pct": 0.097,
+        "ibkr_fixed_capped_comm_usd": 1.0,
+        "compounded_20yr_wealth_lost_tiered_usd": 330.98,
+        "compounded_20yr_wealth_lost_uncapped35_usd": 324.15
+      },
+      {
+        "monthly_orders_k": 2,
+        "order_size_usd": 250.0,
+        "uncapped_min35_fee_usd": 0.7,
+        "uncapped_min35_pct_of_500": 0.14,
+        "ibkr_tiered_capped_comm_usd": 0.72,
+        "ibkr_slippage_2_5bps_usd": 0.125,
+        "ibkr_tiered_total_entry_friction_usd": 0.845,
+        "ibkr_tiered_total_entry_friction_pct": 0.169,
+        "ibkr_fixed_capped_comm_usd": 2.0,
+        "compounded_20yr_wealth_lost_tiered_usd": 576.65,
+        "compounded_20yr_wealth_lost_uncapped35_usd": 563.0
+      },
+      {
+        "monthly_orders_k": 3,
+        "order_size_usd": 166.67,
+        "uncapped_min35_fee_usd": 1.05,
+        "uncapped_min35_pct_of_500": 0.21,
+        "ibkr_tiered_capped_comm_usd": 1.08,
+        "ibkr_slippage_2_5bps_usd": 0.125,
+        "ibkr_tiered_total_entry_friction_usd": 1.205,
+        "ibkr_tiered_total_entry_friction_pct": 0.241,
+        "ibkr_fixed_capped_comm_usd": 3.0,
+        "compounded_20yr_wealth_lost_tiered_usd": 822.32,
+        "compounded_20yr_wealth_lost_uncapped35_usd": 801.85
+      },
+      {
+        "monthly_orders_k": 6,
+        "order_size_usd": 83.33,
+        "uncapped_min35_fee_usd": 2.1,
+        "uncapped_min35_pct_of_500": 0.42,
+        "ibkr_tiered_capped_comm_usd": 2.16,
+        "ibkr_slippage_2_5bps_usd": 0.125,
+        "ibkr_tiered_total_entry_friction_usd": 2.285,
+        "ibkr_tiered_total_entry_friction_pct": 0.457,
+        "ibkr_fixed_capped_comm_usd": 5.0,
+        "compounded_20yr_wealth_lost_tiered_usd": 1559.34,
+        "compounded_20yr_wealth_lost_uncapped35_usd": 1518.39
+      },
+      {
+        "monthly_orders_k": 20,
+        "order_size_usd": 25.0,
+        "uncapped_min35_fee_usd": 7.0,
+        "uncapped_min35_pct_of_500": 1.4,
+        "ibkr_tiered_capped_comm_usd": 5.0,
+        "ibkr_slippage_2_5bps_usd": 0.125,
+        "ibkr_tiered_total_entry_friction_usd": 5.125,
+        "ibkr_tiered_total_entry_friction_pct": 1.025,
+        "ibkr_fixed_capped_comm_usd": 5.0,
+        "compounded_20yr_wealth_lost_tiered_usd": 3497.42,
+        "compounded_20yr_wealth_lost_uncapped35_usd": 4862.27
+      },
+      {
+        "monthly_orders_k": 56,
+        "order_size_usd": 8.93,
+        "uncapped_min35_fee_usd": 19.6,
+        "uncapped_min35_pct_of_500": 3.92,
+        "ibkr_tiered_capped_comm_usd": 5.0,
+        "ibkr_slippage_2_5bps_usd": 0.125,
+        "ibkr_tiered_total_entry_friction_usd": 5.125,
+        "ibkr_tiered_total_entry_friction_pct": 1.025,
+        "ibkr_fixed_capped_comm_usd": 5.0,
+        "compounded_20yr_wealth_lost_tiered_usd": 3497.42,
+        "compounded_20yr_wealth_lost_uncapped35_usd": 13460.81
+      }
+    ],
+    "zero_fee_20yr_reference_wealth_usd": 341211.98,
+    "shv_sweep_breakeven_matrix": [
+      {
+        "tranche_usd": 500.0,
+        "dtb3_pct": 0.15,
+        "shv_roundtrip_ticket_and_spread_usd": 0.82,
+        "daily_net_interest_usd": 0.0012,
+        "breakeven_trading_days": 689.0
+      },
+      {
+        "tranche_usd": 500.0,
+        "dtb3_pct": 1.0,
+        "shv_roundtrip_ticket_and_spread_usd": 0.82,
+        "daily_net_interest_usd": 0.0181,
+        "breakeven_trading_days": 46.0
+      },
+      {
+        "tranche_usd": 500.0,
+        "dtb3_pct": 2.5,
+        "shv_roundtrip_ticket_and_spread_usd": 0.82,
+        "daily_net_interest_usd": 0.0478,
+        "breakeven_trading_days": 18.0
+      },
+      {
+        "tranche_usd": 500.0,
+        "dtb3_pct": 5.0,
+        "shv_roundtrip_ticket_and_spread_usd": 0.82,
+        "daily_net_interest_usd": 0.0974,
+        "breakeven_trading_days": 9.0
+      },
+      {
+        "tranche_usd": 1000.0,
+        "dtb3_pct": 0.15,
+        "shv_roundtrip_ticket_and_spread_usd": 0.936,
+        "daily_net_interest_usd": 0.0024,
+        "breakeven_trading_days": 394.0
+      },
+      {
+        "tranche_usd": 1000.0,
+        "dtb3_pct": 1.0,
+        "shv_roundtrip_ticket_and_spread_usd": 0.936,
+        "daily_net_interest_usd": 0.0361,
+        "breakeven_trading_days": 26.0
+      },
+      {
+        "tranche_usd": 1000.0,
+        "dtb3_pct": 2.5,
+        "shv_roundtrip_ticket_and_spread_usd": 0.936,
+        "daily_net_interest_usd": 0.0956,
+        "breakeven_trading_days": 10.0
+      },
+      {
+        "tranche_usd": 1000.0,
+        "dtb3_pct": 5.0,
+        "shv_roundtrip_ticket_and_spread_usd": 0.936,
+        "daily_net_interest_usd": 0.1948,
+        "breakeven_trading_days": 5.0
+      },
+      {
+        "tranche_usd": 2500.0,
+        "dtb3_pct": 0.15,
+        "shv_roundtrip_ticket_and_spread_usd": 1.291,
+        "daily_net_interest_usd": 0.006,
+        "breakeven_trading_days": 217.0
+      },
+      {
+        "tranche_usd": 2500.0,
+        "dtb3_pct": 1.0,
+        "shv_roundtrip_ticket_and_spread_usd": 1.291,
+        "daily_net_interest_usd": 0.0903,
+        "breakeven_trading_days": 15.0
+      },
+      {
+        "tranche_usd": 2500.0,
+        "dtb3_pct": 2.5,
+        "shv_roundtrip_ticket_and_spread_usd": 1.291,
+        "daily_net_interest_usd": 0.2391,
+        "breakeven_trading_days": 6.0
+      },
+      {
+        "tranche_usd": 2500.0,
+        "dtb3_pct": 5.0,
+        "shv_roundtrip_ticket_and_spread_usd": 1.291,
+        "daily_net_interest_usd": 0.4871,
+        "breakeven_trading_days": 3.0
+      }
+    ]
+  },
+  "dividend_cut_freeze_and_jitter_audit_1995_2021": {
+    "naive_rolling252_false_cut_days_on_anchor6_2000_2021": {
+      "KO": 270,
+      "PEP": 35,
+      "PG": 298,
+      "JNJ": 40,
+      "WMT": 41,
+      "MCD": 255
+    },
+    "raw_uncleaned_event_cuts_count": 23,
+    "cadence_and_stub_cleaned_pit_cuts_2000_2021": [
+      {
+        "ticker": "GIS",
+        "group": "primary",
+        "date": "2005-04-07",
+        "ann_div_now": 0.31,
+        "ann_div_ref": 0.62,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -7.06
+      },
+      {
+        "ticker": "GIS",
+        "group": "primary",
+        "date": "2005-07-07",
+        "ann_div_now": 0.33,
+        "ann_div_ref": 0.62,
+        "pct_change_ann": -46.77,
+        "below_sma200": true,
+        "dd_756d_pct": -13.46
+      },
+      {
+        "ticker": "HRL",
+        "group": "primary",
+        "date": "2001-10-17",
+        "ann_div_now": 0.023,
+        "ann_div_ref": 0.093,
+        "pct_change_ann": -75.27,
+        "below_sma200": false,
+        "dd_756d_pct": -15.41
+      },
+      {
+        "ticker": "COST",
+        "group": "primary",
+        "date": "2007-11-28",
+        "ann_div_now": 0.29,
+        "ann_div_ref": 0.58,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -3.05
+      },
+      {
+        "ticker": "COST",
+        "group": "primary",
+        "date": "2014-11-12",
+        "ann_div_now": 0.71,
+        "ann_div_ref": 1.42,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -0.33
+      },
+      {
+        "ticker": "MDT",
+        "group": "primary",
+        "date": "2018-12-27",
+        "ann_div_now": 1.0,
+        "ann_div_ref": 1.84,
+        "pct_change_ann": -45.65,
+        "below_sma200": false,
+        "dd_756d_pct": -9.38
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2009-08-13",
+        "ann_div_now": 0.0925,
+        "ann_div_ref": 0.135,
+        "pct_change_ann": -31.48,
+        "below_sma200": false,
+        "dd_756d_pct": -31.46
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2010-02-10",
+        "ann_div_now": 0.1,
+        "ann_div_ref": 0.135,
+        "pct_change_ann": -25.93,
+        "below_sma200": false,
+        "dd_756d_pct": -22.27
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2011-04-13",
+        "ann_div_now": 0.13,
+        "ann_div_ref": 0.21,
+        "pct_change_ann": -38.1,
+        "below_sma200": false,
+        "dd_756d_pct": -5.36
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2013-01-30",
+        "ann_div_now": 0.1,
+        "ann_div_ref": 0.21,
+        "pct_change_ann": -52.38,
+        "below_sma200": false,
+        "dd_756d_pct": -7.14
+      },
+      {
+        "ticker": "T",
+        "group": "stress",
+        "date": "2004-01-07",
+        "ann_div_now": 1.252,
+        "ann_div_ref": 1.532,
+        "pct_change_ann": -18.28,
+        "below_sma200": false,
+        "dd_756d_pct": -39.32
+      },
+      {
+        "ticker": "T",
+        "group": "stress",
+        "date": "2004-04-06",
+        "ann_div_now": 1.252,
+        "ann_div_ref": 1.532,
+        "pct_change_ann": -18.28,
+        "below_sma200": false,
+        "dd_756d_pct": -37.9
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2009-06-18",
+        "ann_div_now": 1.917,
+        "ann_div_ref": 5.9426,
+        "pct_change_ann": -67.74,
+        "below_sma200": true,
+        "dd_756d_pct": -68.65
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2009-09-17",
+        "ann_div_now": 1.917,
+        "ann_div_ref": 5.9426,
+        "pct_change_ann": -67.74,
+        "below_sma200": false,
+        "dd_756d_pct": -56.11
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2012-06-15",
+        "ann_div_now": 1.0543,
+        "ann_div_ref": 3.2589,
+        "pct_change_ann": -67.65,
+        "below_sma200": false,
+        "dd_756d_pct": -2.7
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2017-12-26",
+        "ann_div_now": 2.3004,
+        "ann_div_ref": 4.6007,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -44.44
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2018-02-23",
+        "ann_div_now": 2.3004,
+        "ann_div_ref": 4.6007,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -53.43
+      },
+      {
+        "ticker": "PFE",
+        "group": "stress",
+        "date": "2009-05-06",
+        "ann_div_now": 0.6072,
+        "ann_div_ref": 1.2144,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -43.31
+      },
+      {
+        "ticker": "PFE",
+        "group": "stress",
+        "date": "2009-08-05",
+        "ann_div_now": 0.6072,
+        "ann_div_ref": 1.2144,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -34.68
+      },
+      {
+        "ticker": "CPB",
+        "group": "stress",
+        "date": "2001-10-03",
+        "ann_div_now": 0.632,
+        "ann_div_ref": 0.9,
+        "pct_change_ann": -29.78,
+        "below_sma200": true,
+        "dd_756d_pct": -49.14
+      },
+      {
+        "ticker": "CPB",
+        "group": "stress",
+        "date": "2002-01-02",
+        "ann_div_now": 0.632,
+        "ann_div_ref": 0.9,
+        "pct_change_ann": -29.78,
+        "below_sma200": false,
+        "dd_756d_pct": -42.42
+      },
+      {
+        "ticker": "CPB",
+        "group": "stress",
+        "date": "2013-07-03",
+        "ann_div_now": 0.58,
+        "ann_div_ref": 1.16,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -7.55
+      },
+      {
+        "ticker": "CAG",
+        "group": "stress",
+        "date": "2006-04-27",
+        "ann_div_now": 0.5603,
+        "ann_div_ref": 0.8498,
+        "pct_change_ann": -34.07,
+        "below_sma200": false,
+        "dd_756d_pct": -19.72
+      },
+      {
+        "ticker": "CAG",
+        "group": "stress",
+        "date": "2006-07-27",
+        "ann_div_now": 0.5603,
+        "ann_div_ref": 0.8498,
+        "pct_change_ann": -34.07,
+        "below_sma200": true,
+        "dd_756d_pct": -23.85
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "date": "2001-01-30",
+        "ann_div_now": 0.12,
+        "ann_div_ref": 0.24,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -66.38
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "date": "2001-04-27",
+        "ann_div_now": 0.12,
+        "ann_div_ref": 0.24,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -66.16
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "date": "2013-04-29",
+        "ann_div_now": 0.8,
+        "ann_div_ref": 1.44,
+        "pct_change_ann": -44.44,
+        "below_sma200": false,
+        "dd_756d_pct": 0.0
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2001-10-31",
+        "ann_div_now": 0.6,
+        "ann_div_ref": 1.2,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -51.51
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2002-01-28",
+        "ann_div_now": 0.4,
+        "ann_div_ref": 1.2,
+        "pct_change_ann": -66.67,
+        "below_sma200": true,
+        "dd_756d_pct": -54.19
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2002-05-01",
+        "ann_div_now": 0.4,
+        "ann_div_ref": 0.6,
+        "pct_change_ann": -33.33,
+        "below_sma200": true,
+        "dd_756d_pct": -49.98
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2006-07-31",
+        "ann_div_now": 0.2,
+        "ann_div_ref": 0.4,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -56.91
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2012-01-27",
+        "ann_div_now": 0.05,
+        "ann_div_ref": 0.4,
+        "pct_change_ann": -87.5,
+        "below_sma200": false,
+        "dd_756d_pct": -34.76
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2021-11-18",
+        "ann_div_now": 0.1,
+        "ann_div_ref": 0.6,
+        "pct_change_ann": -83.33,
+        "below_sma200": false,
+        "dd_756d_pct": -2.44
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "date": "2000-11-29",
+        "ann_div_now": 0.527,
+        "ann_div_ref": 2.108,
+        "pct_change_ann": -75.0,
+        "below_sma200": true,
+        "dd_756d_pct": -88.65
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "date": "2001-02-28",
+        "ann_div_now": 0.527,
+        "ann_div_ref": 2.108,
+        "pct_change_ann": -75.0,
+        "below_sma200": true,
+        "dd_756d_pct": -89.94
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "date": "2007-12-27",
+        "ann_div_now": 0.1133,
+        "ann_div_ref": 0.527,
+        "pct_change_ann": -78.5,
+        "below_sma200": true,
+        "dd_756d_pct": -18.43
+      }
+    ],
+    "cadence_and_stub_cleaned_primary_cuts_2000_2021": [
+      {
+        "ticker": "GIS",
+        "group": "primary",
+        "date": "2005-04-07",
+        "ann_div_now": 0.31,
+        "ann_div_ref": 0.62,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -7.06
+      },
+      {
+        "ticker": "GIS",
+        "group": "primary",
+        "date": "2005-07-07",
+        "ann_div_now": 0.33,
+        "ann_div_ref": 0.62,
+        "pct_change_ann": -46.77,
+        "below_sma200": true,
+        "dd_756d_pct": -13.46
+      },
+      {
+        "ticker": "HRL",
+        "group": "primary",
+        "date": "2001-10-17",
+        "ann_div_now": 0.023,
+        "ann_div_ref": 0.093,
+        "pct_change_ann": -75.27,
+        "below_sma200": false,
+        "dd_756d_pct": -15.41
+      },
+      {
+        "ticker": "COST",
+        "group": "primary",
+        "date": "2007-11-28",
+        "ann_div_now": 0.29,
+        "ann_div_ref": 0.58,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -3.05
+      },
+      {
+        "ticker": "COST",
+        "group": "primary",
+        "date": "2014-11-12",
+        "ann_div_now": 0.71,
+        "ann_div_ref": 1.42,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -0.33
+      },
+      {
+        "ticker": "MDT",
+        "group": "primary",
+        "date": "2018-12-27",
+        "ann_div_now": 1.0,
+        "ann_div_ref": 1.84,
+        "pct_change_ann": -45.65,
+        "below_sma200": false,
+        "dd_756d_pct": -9.38
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2009-08-13",
+        "ann_div_now": 0.0925,
+        "ann_div_ref": 0.135,
+        "pct_change_ann": -31.48,
+        "below_sma200": false,
+        "dd_756d_pct": -31.46
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2010-02-10",
+        "ann_div_now": 0.1,
+        "ann_div_ref": 0.135,
+        "pct_change_ann": -25.93,
+        "below_sma200": false,
+        "dd_756d_pct": -22.27
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2011-04-13",
+        "ann_div_now": 0.13,
+        "ann_div_ref": 0.21,
+        "pct_change_ann": -38.1,
+        "below_sma200": false,
+        "dd_756d_pct": -5.36
+      },
+      {
+        "ticker": "FAST",
+        "group": "primary",
+        "date": "2013-01-30",
+        "ann_div_now": 0.1,
+        "ann_div_ref": 0.21,
+        "pct_change_ann": -52.38,
+        "below_sma200": false,
+        "dd_756d_pct": -7.14
+      }
+    ],
+    "cadence_and_stub_cleaned_stress_cuts_2000_2021": [
+      {
+        "ticker": "T",
+        "group": "stress",
+        "date": "2004-01-07",
+        "ann_div_now": 1.252,
+        "ann_div_ref": 1.532,
+        "pct_change_ann": -18.28,
+        "below_sma200": false,
+        "dd_756d_pct": -39.32
+      },
+      {
+        "ticker": "T",
+        "group": "stress",
+        "date": "2004-04-06",
+        "ann_div_now": 1.252,
+        "ann_div_ref": 1.532,
+        "pct_change_ann": -18.28,
+        "below_sma200": false,
+        "dd_756d_pct": -37.9
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2009-06-18",
+        "ann_div_now": 1.917,
+        "ann_div_ref": 5.9426,
+        "pct_change_ann": -67.74,
+        "below_sma200": true,
+        "dd_756d_pct": -68.65
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2009-09-17",
+        "ann_div_now": 1.917,
+        "ann_div_ref": 5.9426,
+        "pct_change_ann": -67.74,
+        "below_sma200": false,
+        "dd_756d_pct": -56.11
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2012-06-15",
+        "ann_div_now": 1.0543,
+        "ann_div_ref": 3.2589,
+        "pct_change_ann": -67.65,
+        "below_sma200": false,
+        "dd_756d_pct": -2.7
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2017-12-26",
+        "ann_div_now": 2.3004,
+        "ann_div_ref": 4.6007,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -44.44
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "date": "2018-02-23",
+        "ann_div_now": 2.3004,
+        "ann_div_ref": 4.6007,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -53.43
+      },
+      {
+        "ticker": "PFE",
+        "group": "stress",
+        "date": "2009-05-06",
+        "ann_div_now": 0.6072,
+        "ann_div_ref": 1.2144,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -43.31
+      },
+      {
+        "ticker": "PFE",
+        "group": "stress",
+        "date": "2009-08-05",
+        "ann_div_now": 0.6072,
+        "ann_div_ref": 1.2144,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -34.68
+      },
+      {
+        "ticker": "CPB",
+        "group": "stress",
+        "date": "2001-10-03",
+        "ann_div_now": 0.632,
+        "ann_div_ref": 0.9,
+        "pct_change_ann": -29.78,
+        "below_sma200": true,
+        "dd_756d_pct": -49.14
+      },
+      {
+        "ticker": "CPB",
+        "group": "stress",
+        "date": "2002-01-02",
+        "ann_div_now": 0.632,
+        "ann_div_ref": 0.9,
+        "pct_change_ann": -29.78,
+        "below_sma200": false,
+        "dd_756d_pct": -42.42
+      },
+      {
+        "ticker": "CPB",
+        "group": "stress",
+        "date": "2013-07-03",
+        "ann_div_now": 0.58,
+        "ann_div_ref": 1.16,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -7.55
+      },
+      {
+        "ticker": "CAG",
+        "group": "stress",
+        "date": "2006-04-27",
+        "ann_div_now": 0.5603,
+        "ann_div_ref": 0.8498,
+        "pct_change_ann": -34.07,
+        "below_sma200": false,
+        "dd_756d_pct": -19.72
+      },
+      {
+        "ticker": "CAG",
+        "group": "stress",
+        "date": "2006-07-27",
+        "ann_div_now": 0.5603,
+        "ann_div_ref": 0.8498,
+        "pct_change_ann": -34.07,
+        "below_sma200": true,
+        "dd_756d_pct": -23.85
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "date": "2001-01-30",
+        "ann_div_now": 0.12,
+        "ann_div_ref": 0.24,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -66.38
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "date": "2001-04-27",
+        "ann_div_now": 0.12,
+        "ann_div_ref": 0.24,
+        "pct_change_ann": -50.0,
+        "below_sma200": false,
+        "dd_756d_pct": -66.16
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "date": "2013-04-29",
+        "ann_div_now": 0.8,
+        "ann_div_ref": 1.44,
+        "pct_change_ann": -44.44,
+        "below_sma200": false,
+        "dd_756d_pct": 0.0
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2001-10-31",
+        "ann_div_now": 0.6,
+        "ann_div_ref": 1.2,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -51.51
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2002-01-28",
+        "ann_div_now": 0.4,
+        "ann_div_ref": 1.2,
+        "pct_change_ann": -66.67,
+        "below_sma200": true,
+        "dd_756d_pct": -54.19
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2002-05-01",
+        "ann_div_now": 0.4,
+        "ann_div_ref": 0.6,
+        "pct_change_ann": -33.33,
+        "below_sma200": true,
+        "dd_756d_pct": -49.98
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2006-07-31",
+        "ann_div_now": 0.2,
+        "ann_div_ref": 0.4,
+        "pct_change_ann": -50.0,
+        "below_sma200": true,
+        "dd_756d_pct": -56.91
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2012-01-27",
+        "ann_div_now": 0.05,
+        "ann_div_ref": 0.4,
+        "pct_change_ann": -87.5,
+        "below_sma200": false,
+        "dd_756d_pct": -34.76
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "date": "2021-11-18",
+        "ann_div_now": 0.1,
+        "ann_div_ref": 0.6,
+        "pct_change_ann": -83.33,
+        "below_sma200": false,
+        "dd_756d_pct": -2.44
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "date": "2000-11-29",
+        "ann_div_now": 0.527,
+        "ann_div_ref": 2.108,
+        "pct_change_ann": -75.0,
+        "below_sma200": true,
+        "dd_756d_pct": -88.65
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "date": "2001-02-28",
+        "ann_div_now": 0.527,
+        "ann_div_ref": 2.108,
+        "pct_change_ann": -75.0,
+        "below_sma200": true,
+        "dd_756d_pct": -89.94
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "date": "2007-12-27",
+        "ann_div_now": 0.1133,
+        "ann_div_ref": 0.527,
+        "pct_change_ann": -78.5,
+        "below_sma200": true,
+        "dd_756d_pct": -18.43
+      }
+    ],
+    "cadence_adaptive_pit_omissions_2000_2021": [
+      {
+        "ticker": "MCD",
+        "group": "primary",
+        "pit_trigger_date": "2000-06-23",
+        "days_since_last_div": 144,
+        "expected_med_gap_days": 64.0,
+        "below_sma200": true,
+        "dd_756d_pct": -32.48
+      },
+      {
+        "ticker": "MCD",
+        "group": "primary",
+        "pit_trigger_date": "2001-06-12",
+        "days_since_last_div": 144,
+        "expected_med_gap_days": 64.0,
+        "below_sma200": false,
+        "dd_756d_pct": -37.91
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "pit_trigger_date": "2019-04-22",
+        "days_since_last_div": 149,
+        "expected_med_gap_days": 66.5,
+        "below_sma200": true,
+        "dd_756d_pct": -68.2
+      },
+      {
+        "ticker": "BA",
+        "group": "stress",
+        "pit_trigger_date": "2020-09-08",
+        "days_since_last_div": 143,
+        "expected_med_gap_days": 63.5,
+        "below_sma200": true,
+        "dd_756d_pct": -62.57
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "pit_trigger_date": "2007-02-27",
+        "days_since_last_div": 144,
+        "expected_med_gap_days": 64.0,
+        "below_sma200": false,
+        "dd_756d_pct": -48.12
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "pit_trigger_date": "2020-08-20",
+        "days_since_last_div": 142,
+        "expected_med_gap_days": 63.0,
+        "below_sma200": true,
+        "dd_756d_pct": -39.9
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "pit_trigger_date": "2001-09-26",
+        "days_since_last_div": 142,
+        "expected_med_gap_days": 63.0,
+        "below_sma200": false,
+        "dd_756d_pct": -87.18
+      }
+    ],
+    "freeze_events_380d_sample_count": 75,
+    "freeze_with_severe_dd_lt_minus25_and_below_sma200": [
+      {
+        "ticker": "KO",
+        "group": "primary",
+        "pit_freeze_date": "2003-03-20",
+        "below_sma200": true,
+        "dd_756d_pct": -30.82
+      },
+      {
+        "ticker": "GIS",
+        "group": "primary",
+        "pit_freeze_date": "2019-01-09",
+        "below_sma200": true,
+        "dd_756d_pct": -38.8
+      },
+      {
+        "ticker": "HSY",
+        "group": "primary",
+        "pit_freeze_date": "2009-02-25",
+        "below_sma200": true,
+        "dd_756d_pct": -35.45
+      },
+      {
+        "ticker": "HD",
+        "group": "primary",
+        "pit_freeze_date": "2008-06-04",
+        "below_sma200": true,
+        "dd_756d_pct": -34.26
+      },
+      {
+        "ticker": "DOV",
+        "group": "primary",
+        "pit_freeze_date": "2003-03-11",
+        "below_sma200": true,
+        "dd_756d_pct": -54.63
+      },
+      {
+        "ticker": "CAT",
+        "group": "primary",
+        "pit_freeze_date": "2003-01-27",
+        "below_sma200": true,
+        "dd_756d_pct": -25.39
+      },
+      {
+        "ticker": "XOM",
+        "group": "primary",
+        "pit_freeze_date": "2020-11-10",
+        "below_sma200": true,
+        "dd_756d_pct": -51.35
+      },
+      {
+        "ticker": "CVX",
+        "group": "primary",
+        "pit_freeze_date": "2015-11-16",
+        "below_sma200": true,
+        "dd_756d_pct": -27.84
+      },
+      {
+        "ticker": "GE",
+        "group": "stress",
+        "pit_freeze_date": "2009-06-25",
+        "below_sma200": true,
+        "dd_756d_pct": -68.94
+      },
+      {
+        "ticker": "BMY",
+        "group": "stress",
+        "pit_freeze_date": "2009-07-07",
+        "below_sma200": true,
+        "dd_756d_pct": -31.74
+      },
+      {
+        "ticker": "CVS",
+        "group": "stress",
+        "pit_freeze_date": "2018-07-25",
+        "below_sma200": true,
+        "dd_756d_pct": -37.73
+      },
+      {
+        "ticker": "BA",
+        "group": "stress",
+        "pit_freeze_date": "2002-08-16",
+        "below_sma200": true,
+        "dd_756d_pct": -44.96
+      },
+      {
+        "ticker": "BA",
+        "group": "stress",
+        "pit_freeze_date": "2020-08-11",
+        "below_sma200": true,
+        "dd_756d_pct": -58.14
+      },
+      {
+        "ticker": "HAS",
+        "group": "stress",
+        "pit_freeze_date": "2000-10-27",
+        "below_sma200": true,
+        "dd_756d_pct": -71.41
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "pit_freeze_date": "2002-05-10",
+        "below_sma200": true,
+        "dd_756d_pct": -50.19
+      },
+      {
+        "ticker": "F",
+        "group": "stress",
+        "pit_freeze_date": "2017-07-31",
+        "below_sma200": true,
+        "dd_756d_pct": -25.32
+      },
+      {
+        "ticker": "XRX",
+        "group": "stress",
+        "pit_freeze_date": "2000-08-31",
+        "below_sma200": true,
+        "dd_756d_pct": -73.36
+      }
+    ]
+  },
+  "sec_edgar_companyfacts_xbrl_audit_2008_2021": {
+    "total_tickers_audited": 71,
+    "pit_xbrl_coverage_count_by_year_out_of_71": {
+      "2008": {
+        "eps": 0,
+        "ocf": 0,
+        "capex_fcf": 0,
+        "div_paid": 0,
+        "debt": 0
+      },
+      "2009": {
+        "eps": 3,
+        "ocf": 3,
+        "capex_fcf": 3,
+        "div_paid": 3,
+        "debt": 2
+      },
+      "2010": {
+        "eps": 54,
+        "ocf": 60,
+        "capex_fcf": 53,
+        "div_paid": 56,
+        "debt": 54
+      },
+      "2011": {
+        "eps": 69,
+        "ocf": 70,
+        "capex_fcf": 63,
+        "div_paid": 66,
+        "debt": 69
+      },
+      "2013": {
+        "eps": 70,
+        "ocf": 71,
+        "capex_fcf": 65,
+        "div_paid": 68,
+        "debt": 69
+      },
+      "2015": {
+        "eps": 70,
+        "ocf": 71,
+        "capex_fcf": 65,
+        "div_paid": 69,
+        "debt": 69
+      },
+      "2018": {
+        "eps": 69,
+        "ocf": 71,
+        "capex_fcf": 65,
+        "div_paid": 69,
+        "debt": 71
+      },
+      "2021": {
+        "eps": 69,
+        "ocf": 71,
+        "capex_fcf": 65,
+        "div_paid": 69,
+        "debt": 71
+      }
+    },
+    "missing_in_2021_by_concept": {
+      "eps": [
+        "HSY",
+        "DUK"
+      ],
+      "ocf": [],
+      "capex_fcf": [
+        "LLY",
+        "NEE",
+        "CB",
+        "AFL",
+        "ADP",
+        "VFC"
+      ],
+      "div_paid": [
+        "CL",
+        "GE"
+      ],
+      "debt": []
+    },
+    "regulated_utilities_fcf_vs_ocf_trap_2021": [
+      {
+        "ticker": "NEE",
+        "ocf_usd_m": 7983.0,
+        "capex_usd_m": null,
+        "fcf_usd_m": null,
+        "div_paid_usd_m": 2743.0,
+        "ocf_covers_div": true,
+        "naive_fcf_covers_div": false
+      },
+      {
+        "ticker": "ED",
+        "ocf_usd_m": 2198.0,
+        "capex_usd_m": 4085.0,
+        "fcf_usd_m": -1887.0,
+        "div_paid_usd_m": 975.0,
+        "ocf_covers_div": true,
+        "naive_fcf_covers_div": false
+      },
+      {
+        "ticker": "ATO",
+        "ocf_usd_m": -1084.3,
+        "capex_usd_m": 1969.5,
+        "fcf_usd_m": -3053.8,
+        "div_paid_usd_m": 323.9,
+        "ocf_covers_div": false,
+        "naive_fcf_covers_div": false
+      },
+      {
+        "ticker": "SO",
+        "ocf_usd_m": 6696.0,
+        "capex_usd_m": 7441.0,
+        "fcf_usd_m": -745.0,
+        "div_paid_usd_m": 2685.0,
+        "ocf_covers_div": true,
+        "naive_fcf_covers_div": false
+      },
+      {
+        "ticker": "DUK",
+        "ocf_usd_m": 8856.0,
+        "capex_usd_m": 9907.0,
+        "fcf_usd_m": -1051.0,
+        "div_paid_usd_m": 2812.0,
+        "ocf_covers_div": true,
+        "naive_fcf_covers_div": false
+      }
+    ],
+    "median_ocf_dividend_coverage_2021_primary_vs_stress": {
+      "primary_median_x": 2.92,
+      "stress_median_x": 2.75
+    }
+  },
+  "pre_oos_rolling_cohorts_and_purged_dev_priors": {
+    "track_a_rolling_60m_cohorts_2000_2021": {
+      "horizon_months": 60,
+      "num_cohorts": 204,
+      "paid_in_usd": 30000.0,
+      "naive_dip_avg_cash_weight_pct": 38.97,
+      "strategies": {
+        "SPY": {
+          "median_terminal_usd": 39775.49,
+          "p10_terminal_usd": 29303.76,
+          "median_tvpi": 1.326,
+          "median_xirr_pct": 11.26,
+          "p10_xirr_pct": -0.93,
+          "win_rate_vs_spy_dca_pct": null
+        },
+        "Anchor6": {
+          "median_terminal_usd": 38955.62,
+          "p10_terminal_usd": 35368.82,
+          "median_tvpi": 1.299,
+          "median_xirr_pct": 10.41,
+          "p10_xirr_pct": 6.53,
+          "win_rate_vs_spy_dca_pct": 50.98
+        },
+        "CoreKings_20": {
+          "median_terminal_usd": 41962.21,
+          "p10_terminal_usd": 36795.16,
+          "median_tvpi": 1.399,
+          "median_xirr_pct": 13.41,
+          "p10_xirr_pct": 8.11,
+          "win_rate_vs_spy_dca_pct": 92.16
+        },
+        "EW_56": {
+          "median_terminal_usd": 42416.98,
+          "p10_terminal_usd": 36087.16,
+          "median_tvpi": 1.414,
+          "median_xirr_pct": 13.85,
+          "p10_xirr_pct": 7.33,
+          "win_rate_vs_spy_dca_pct": 92.16
+        },
+        "EW_71": {
+          "median_terminal_usd": 41712.04,
+          "p10_terminal_usd": 35852.66,
+          "median_tvpi": 1.39,
+          "median_xirr_pct": 13.16,
+          "p10_xirr_pct": 7.07,
+          "win_rate_vs_spy_dca_pct": 85.29
+        },
+        "Naive_Wait15PctDip_SPY": {
+          "median_terminal_usd": 36366.25,
+          "p10_terminal_usd": 30123.9,
+          "median_tvpi": 1.212,
+          "median_xirr_pct": 7.66,
+          "p10_xirr_pct": 0.16,
+          "win_rate_vs_spy_dca_pct": 39.22
+        }
+      }
+    },
+    "track_a_rolling_120m_cohorts_2000_2021": {
+      "horizon_months": 120,
+      "num_cohorts": 144,
+      "paid_in_usd": 60000.0,
+      "naive_dip_avg_cash_weight_pct": 19.79,
+      "strategies": {
+        "SPY": {
+          "median_terminal_usd": 104223.71,
+          "p10_terminal_usd": 73103.73,
+          "median_tvpi": 1.737,
+          "median_xirr_pct": 10.65,
+          "p10_xirr_pct": 3.88,
+          "win_rate_vs_spy_dca_pct": null
+        },
+        "Anchor6": {
+          "median_terminal_usd": 105002.99,
+          "p10_terminal_usd": 92695.49,
+          "median_tvpi": 1.75,
+          "median_xirr_pct": 10.79,
+          "p10_xirr_pct": 8.44,
+          "win_rate_vs_spy_dca_pct": 54.17
+        },
+        "CoreKings_20": {
+          "median_terminal_usd": 128764.62,
+          "p10_terminal_usd": 100154.51,
+          "median_tvpi": 2.146,
+          "median_xirr_pct": 14.63,
+          "p10_xirr_pct": 9.9,
+          "win_rate_vs_spy_dca_pct": 100.0
+        },
+        "EW_56": {
+          "median_terminal_usd": 129839.89,
+          "p10_terminal_usd": 103395.13,
+          "median_tvpi": 2.164,
+          "median_xirr_pct": 14.77,
+          "p10_xirr_pct": 10.5,
+          "win_rate_vs_spy_dca_pct": 98.61
+        },
+        "EW_71": {
+          "median_terminal_usd": 127722.71,
+          "p10_terminal_usd": 101464.46,
+          "median_tvpi": 2.129,
+          "median_xirr_pct": 14.46,
+          "p10_xirr_pct": 10.14,
+          "win_rate_vs_spy_dca_pct": 93.06
+        },
+        "Naive_Wait15PctDip_SPY": {
+          "median_terminal_usd": 98810.18,
+          "p10_terminal_usd": 74618.76,
+          "median_tvpi": 1.647,
+          "median_xirr_pct": 9.64,
+          "p10_xirr_pct": 4.27,
+          "win_rate_vs_spy_dca_pct": 31.94
+        }
+      }
+    },
+    "track_b_10k_lumpsum_vs_12m_dca_spy_60m_win_rate_pct": 68.14,
+    "purged_dev_2000_2014_3y_forward_priors_all71": {
+      "purged_dev_train_window": "2000-01-03 -> 2014-12-30",
+      "unconditional_all71": {
+        "n_obs": 12780,
+        "mean_3y_excess_vs_spy_pct": 15.56,
+        "median_3y_excess_vs_spy_pct": 12.53,
+        "mean_3y_cs_excess_vs_ew71_pct": -0.0,
+        "win_rate_vs_spy_3y_pct": 63.86,
+        "impairment_3y_lt_minus30_pct": 3.95
+      },
+      "high_self_yield_gt80pct_unfiltered": {
+        "n_obs": 4482,
+        "mean_3y_excess_vs_spy_pct": 16.98,
+        "median_3y_excess_vs_spy_pct": 12.24,
+        "mean_3y_cs_excess_vs_ew71_pct": 0.45,
+        "win_rate_vs_spy_3y_pct": 61.74,
+        "impairment_3y_lt_minus30_pct": 3.93
+      },
+      "high_self_yield_gt80pct_WITH_frozen_or_cut_div_TRAP": {
+        "n_obs": 101,
+        "mean_3y_excess_vs_spy_pct": 28.69,
+        "median_3y_excess_vs_spy_pct": 22.01,
+        "mean_3y_cs_excess_vs_ew71_pct": 11.92,
+        "win_rate_vs_spy_3y_pct": 73.27,
+        "impairment_3y_lt_minus30_pct": 1.98
+      },
+      "high_self_and_rate_yield_gt75pct_PLUS_div_growth_PLUS_stabilization": {
+        "n_obs": 1081,
+        "mean_3y_excess_vs_spy_pct": 16.65,
+        "median_3y_excess_vs_spy_pct": 10.98,
+        "mean_3y_cs_excess_vs_ew71_pct": 0.13,
+        "win_rate_vs_spy_3y_pct": 61.33,
+        "impairment_3y_lt_minus30_pct": 1.39
+      },
+      "expensive_low_yield_lt20pct": {
+        "n_obs": 2685,
+        "mean_3y_excess_vs_spy_pct": 15.55,
+        "median_3y_excess_vs_spy_pct": 12.74,
+        "mean_3y_cs_excess_vs_ew71_pct": 1.48,
+        "win_rate_vs_spy_3y_pct": 66.41,
+        "impairment_3y_lt_minus30_pct": 5.33
+      }
+    }
+  }
+}

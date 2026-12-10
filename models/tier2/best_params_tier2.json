@@ -1,0 +1,24 @@
+{
+  "T2A": {
+    "max_depth": 5,
+    "n_estimators": 180,
+    "learning_rate": 0.049191980105132524,
+    "reg_lambda": 6.04154725442635,
+    "min_child_samples": 250,
+    "colsample_bytree": 0.5606550110637738,
+    "w_horizon_20": 0.48597210926892526,
+    "k_top": 16,
+    "k_hold": 24,
+    "best_cv_sharpe": 0.9834
+  },
+  "T2B": {
+    "max_depth": 4,
+    "n_estimators": 180,
+    "learning_rate": 0.05411796592290353,
+    "reg_lambda": 17.190968279451166,
+    "min_child_samples": 120,
+    "prob_thresh": 0.5780057309632315,
+    "best_cv_sharpe": 0.7001
+  },
+  "catboost_gpu": true
+}

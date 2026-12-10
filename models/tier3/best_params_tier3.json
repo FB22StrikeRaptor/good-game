@@ -1,0 +1,26 @@
+{
+  "T3A": {
+    "hidden_dim": 32,
+    "dropout": 0.4608658404879308,
+    "lr": 0.0008085975423283621,
+    "weight_decay": 0.061095452905322284,
+    "k_top": 16,
+    "k_hold": 26,
+    "epochs": 18,
+    "best_cv_sharpe": 0.9034
+  },
+  "T3A_param_count": 14049,
+  "T3B": {
+    "d_model": 48,
+    "dropout": 0.44599409256014005,
+    "softmax_temp": 1.2643854519106072,
+    "lambda_turn": 0.10684914145603876,
+    "lambda_conc": 0.6773881251229641,
+    "lr": 0.0009242505814997825,
+    "weight_decay": 0.03624002520312367,
+    "n_heads": 4,
+    "epochs": 24,
+    "best_cv_sharpe": 1.3457
+  },
+  "T3B_param_count": 35274
+}

@@ -1,0 +1,88 @@
+{
+  "mode": "DRY_RUN",
+  "champion_name": "T5_Orthogonal_Ensemble",
+  "sanity_guards": {
+    "asof_date": "2026-12-08",
+    "tickers_verified": "56/56",
+    "unverified_gt25pct_jumps": [],
+    "status": "OK"
+  },
+  "asof_close_date": "2026-12-08",
+  "execution_session": "NEXT_NYSE_OPEN (MOO / 09:30 ET)",
+  "account_usd": 10000.0,
+  "gross_equity_pct": 21.99,
+  "cash_shv_sweep_pct": 78.01,
+  "active_positions_count": 10,
+  "target_orders": [
+    {
+      "ticker": "CAH",
+      "target_weight_pct": 3.21,
+      "target_usd": 321.22,
+      "last_close_usd": 269.39,
+      "ibkr_fractional_shares": 1.1924
+    },
+    {
+      "ticker": "MDT",
+      "target_weight_pct": 3.04,
+      "target_usd": 304.25,
+      "last_close_usd": 93.7,
+      "ibkr_fractional_shares": 3.2471
+    },
+    {
+      "ticker": "UNP",
+      "target_weight_pct": 2.4,
+      "target_usd": 240.0,
+      "last_close_usd": 294.0,
+      "ibkr_fractional_shares": 0.8163
+    },
+    {
+      "ticker": "XOM",
+      "target_weight_pct": 2.4,
+      "target_usd": 240.0,
+      "last_close_usd": 162.74,
+      "ibkr_fractional_shares": 1.4747
+    },
+    {
+      "ticker": "KMB",
+      "target_weight_pct": 2.09,
+      "target_usd": 209.39,
+      "last_close_usd": 108.21,
+      "ibkr_fractional_shares": 1.935
+    },
+    {
+      "ticker": "IBM",
+      "target_weight_pct": 1.96,
+      "target_usd": 196.05,
+      "last_close_usd": 286.19,
+      "ibkr_fractional_shares": 0.685
+    },
+    {
+      "ticker": "BF-B",
+      "target_weight_pct": 1.93,
+      "target_usd": 192.83,
+      "last_close_usd": 29.23,
+      "ibkr_fractional_shares": 6.5971
+    },
+    {
+      "ticker": "ATO",
+      "target_weight_pct": 1.7,
+      "target_usd": 170.4,
+      "last_close_usd": 170.59,
+      "ibkr_fractional_shares": 0.9989
+    },
+    {
+      "ticker": "GIS",
+      "target_weight_pct": 1.64,
+      "target_usd": 164.31,
+      "last_close_usd": 32.72,
+      "ibkr_fractional_shares": 5.0218
+    },
+    {
+      "ticker": "SO",
+      "target_weight_pct": 1.6,
+      "target_usd": 160.22,
+      "last_close_usd": 95.31,
+      "ibkr_fractional_shares": 1.6811
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "elapsed_sec": 12.12,
+  "qa_56": {
+    "ok": true,
+    "nyse_sessions": 8037,
+    "tickers_count": 71,
+    "edgar_events_count": 249609,
+    "features_qa": {
+      "rows_post_2000": 379344,
+      "feature_count": 39,
+      "nan_count": 0,
+      "inf_count": 0
+    }
+  },
+  "qa_71_features": {
+    "rows_post_2000": 480954,
+    "feature_count": 39,
+    "nan_count": 0,
+    "inf_count": 0
+  }
+}
