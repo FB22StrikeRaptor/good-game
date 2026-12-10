@@ -1,0 +1,25 @@
+strategy_name: T3A_Compact_TCN_GRU
+tier: Tier3
+family: dl_pytorch
+apply_overlay: true
+split_name: wfo_dev_2008_2017
+role: candidate
+start_date: '2008-01-02'
+end_date: '2017-12-29'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  hidden_dim: 32
+  dropout: 0.4608658404879308
+  lr: 0.0008085975423283621
+  weight_decay: 0.061095452905322284
+  k_top: 16
+  k_hold: 26
+  epochs: 18
+  seeds:
+  - 42
+  - 137
+  - 256
+  - 512
+  - 1024
+extra: {}

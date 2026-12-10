@@ -1,0 +1,7 @@
+split,strategy,cagr_pct,after_tax_cagr_pct,sharpe,ew56_sharpe,sortino,upi,max_dd_pct,turnover_pct,med_hold_d,mean_hold_d,ibkr_10k_end_usd
+wfo_dev_2008_2017,T3A_Compact_TCN_GRU,10.29,7.32,1.045,0.822,0.093,1.978,-14.59,479.5,23.5,39.82,23308.51
+val_2018_2021,T3A_Compact_TCN_GRU,11.79,8.37,0.964,0.87,0.084,2.165,-13.37,593.3,22.0,33.72,14047.63
+stitched_2008_2021,T3A_Compact_TCN_GRU,10.74,7.64,1.02,0.836,0.09,2.034,-14.59,511.5,22.0,38.05,33981.96
+wfo_dev_2008_2017,T3B_CrossStock_PeerAttn,7.17,5.02,0.989,0.822,0.09,2.34,-14.35,529.7,11.0,18.8,18632.35
+val_2018_2021,T3B_CrossStock_PeerAttn,6.38,4.52,0.733,0.87,0.065,1.153,-12.32,466.4,12.0,21.61,11577.03
+stitched_2008_2021,T3B_CrossStock_PeerAttn,6.92,4.87,0.912,0.836,0.082,1.835,-14.35,511.1,11.0,19.68,22455.72

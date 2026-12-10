@@ -16,6 +16,9 @@ from good_game.strategies.tier1_classic import (
     T1C_DualMom_VolTarget,
     T1D_ResidMom_LowVol,
 )
+from good_game.strategies.tier2_gbdt import T2A_GBDT_CSRank
+from good_game.strategies.tier3_pytorch import T3A_Compact_TCN_GRU, T3B_CrossStock_PeerAttn
+from good_game.strategies.tier5_ensemble import T5_Orthogonal_Ensemble
 from good_game.validation.purged_cv import PurgedEmbargoedKFold, generate_annual_wfo_splits
 
 
@@ -62,12 +65,28 @@ def test_future_perturbation_invariance(clean_datasets: dict[str, pd.DataFrame])
         edgar_pit_events=edgar,
         tickers=prim_16,
         panel_start_date="2000-01-03",
-        include_labels=False,
+        include_labels=True,
     )
     eval_dates = base_panel.index.get_level_values("date").unique().sort_values()
     rng = np.random.default_rng(42)
-    chosen_indices = sorted(rng.choice(np.arange(80, len(eval_dates) - 20), size=5, replace=False))
+    # Train ML/DL models strictly on first 260 dates (< chosen test_dates >= 310)
+    train_slice = base_panel.loc[base_panel.index.get_level_values("date").isin(eval_dates[:260])]
+    chosen_indices = sorted(rng.choice(np.arange(310, len(eval_dates) - 20), size=5, replace=False))
     test_dates = [eval_dates[i] for i in chosen_indices]
+
+    t2a_test = T2A_GBDT_CSRank(backend="xgb", n_estimators=16, min_child_samples=20, k_top=6, k_hold=10)
+    t2a_test.fit(train_slice, mc_base)
+
+    t3a_test = T3A_Compact_TCN_GRU(hidden_dim=16, epochs=2, seeds=(42,), k_top=6, k_hold=10)
+    t3a_test.fit(train_slice, mc_base)
+
+    t3b_test = T3B_CrossStock_PeerAttn(d_model=16, n_heads=4, epochs=2, seeds=(42,))
+    t3b_test.fit(train_slice, mc_base)
+
+    t5_test = T5_Orthogonal_Ensemble(
+        sleeves={"A": T1D_ResidMom_LowVol(k_top=6, k_hold=10), "B": T1B_PeerCluster_RV(), "C": t3b_test},
+        sleeve_weights={"A": 0.45, "B": 0.30, "C": 0.25},
+    )
 
     strategies = [
         B1_EW_Rebalanced(),
@@ -76,6 +95,10 @@ def test_future_perturbation_invariance(clean_datasets: dict[str, pd.DataFrame])
         T1B_PeerCluster_RV(),
         T1C_DualMom_VolTarget(),
         T1D_ResidMom_LowVol(),
+        t2a_test,
+        t3a_test,
+        t3b_test,
+        t5_test,
     ]
 
     price_like_cols = [

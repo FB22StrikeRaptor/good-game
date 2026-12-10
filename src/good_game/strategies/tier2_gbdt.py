@@ -552,12 +552,17 @@ class WalkForwardStrategyContainer(BaseStrategy):
 
     def precompute_signals(self, eval_panel: pd.DataFrame, macro_df: pd.DataFrame) -> pd.DataFrame:
         dates = eval_panel.index.get_level_values("date").unique().sort_values()
+        tickers = eval_panel.index.get_level_values("ticker").unique().sort_values().tolist()
+        min_oos_yr = min(self.models_by_year.keys())
         years = sorted(dates.year.unique())
         parts: list[pd.DataFrame] = []
         # Note: To preserve hysteresis across year boundaries cleanly, pass up to 30 trailing days of context
         for yr in years:
-            mdl = self._get_model_for_year(int(yr))
             yr_dates = dates[dates.year == yr]
+            if int(yr) < min_oos_yr:
+                parts.append(pd.DataFrame(0.0, index=yr_dates, columns=tickers))
+                continue
+            mdl = self._get_model_for_year(int(yr))
             first_dt = yr_dates[0]
             ctx_dates = dates[(dates < first_dt)][-30:]
             use_dates = ctx_dates.append(yr_dates) if len(ctx_dates) > 0 else yr_dates

@@ -1,6 +1,6 @@
 # Permanent Experiment Catalog (`good-game` — Phase 2)
 
-Total permanently archived runs: **199** (Benchmarks: **16** | Candidates: **75** | Plateau Diagnostics: **108** | Stress Tests: **0**).
+Total permanently archived runs: **205** (Benchmarks: **16** | Candidates: **81** | Plateau Diagnostics: **108** | Stress Tests: **0**).
 
 | Run ID | Tier | Strategy | Split | Role | CAGR | Sharpe | Sortino | MaxDD | Turnover | Med Hold | $10k IBKR End | Folder |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -203,3 +203,9 @@ Total permanently archived runs: **199** (Benchmarks: **16** | Candidates: **75*
 | `20261210T080914Z_Tier2_T2B_MetaLabel_Filter_wfo_dev_2008_2017_32745828` | `Tier2` | `T2B_MetaLabel_Filter` | `wfo_dev_2008_2017` | `candidate` | 2.60% | 0.549 | 0.049 | -5.99% | 230% | 21.0d | $11,992 | [conclusion](runs/20261210T080914Z_Tier2_T2B_MetaLabel_Filter_wfo_dev_2008_2017_32745828/conclusion.md) |
 | `20261210T080915Z_Tier2_T2B_MetaLabel_Filter_val_2018_2021_77c3bb26` | `Tier2` | `T2B_MetaLabel_Filter` | `val_2018_2021` | `candidate` | 1.62% | 0.226 | 0.020 | -4.30% | 102% | 19.0d | $10,502 | [conclusion](runs/20261210T080915Z_Tier2_T2B_MetaLabel_Filter_val_2018_2021_77c3bb26/conclusion.md) |
 | `20261210T080915Z_Tier2_T2B_MetaLabel_Filter_stitched_2008_2021_41f308d5` | `Tier2` | `T2B_MetaLabel_Filter` | `stitched_2008_2021` | `candidate` | 2.29% | 0.472 | 0.042 | -5.96% | 193% | 21.0d | $12,591 | [conclusion](runs/20261210T080915Z_Tier2_T2B_MetaLabel_Filter_stitched_2008_2021_41f308d5/conclusion.md) |
+| `20261210T103027Z_Tier3_T3A_Compact_TCN_GRU_wfo_dev_2008_2017_1f23c936` | `Tier3` | `T3A_Compact_TCN_GRU` | `wfo_dev_2008_2017` | `candidate` | 10.29% | 1.045 | 0.093 | -14.59% | 480% | 23.5d | $23,309 | [conclusion](runs/20261210T103027Z_Tier3_T3A_Compact_TCN_GRU_wfo_dev_2008_2017_1f23c936/conclusion.md) |
+| `20261210T103027Z_Tier3_T3A_Compact_TCN_GRU_val_2018_2021_6d90dbc6` | `Tier3` | `T3A_Compact_TCN_GRU` | `val_2018_2021` | `candidate` | 11.79% | 0.964 | 0.084 | -13.37% | 593% | 22.0d | $14,048 | [conclusion](runs/20261210T103027Z_Tier3_T3A_Compact_TCN_GRU_val_2018_2021_6d90dbc6/conclusion.md) |
+| `20261210T103028Z_Tier3_T3A_Compact_TCN_GRU_stitched_2008_2021_f9450656` | `Tier3` | `T3A_Compact_TCN_GRU` | `stitched_2008_2021` | `candidate` | 10.74% | 1.020 | 0.090 | -14.59% | 512% | 22.0d | $33,982 | [conclusion](runs/20261210T103028Z_Tier3_T3A_Compact_TCN_GRU_stitched_2008_2021_f9450656/conclusion.md) |
+| `20261210T103029Z_Tier3_T3B_CrossStock_PeerAttn_wfo_dev_2008_2017_49b78b63` | `Tier3` | `T3B_CrossStock_PeerAttn` | `wfo_dev_2008_2017` | `candidate` | 7.17% | 0.989 | 0.090 | -14.35% | 530% | 11.0d | $18,632 | [conclusion](runs/20261210T103029Z_Tier3_T3B_CrossStock_PeerAttn_wfo_dev_2008_2017_49b78b63/conclusion.md) |
+| `20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_val_2018_2021_9eeaa3da` | `Tier3` | `T3B_CrossStock_PeerAttn` | `val_2018_2021` | `candidate` | 6.38% | 0.733 | 0.065 | -12.32% | 466% | 12.0d | $11,577 | [conclusion](runs/20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_val_2018_2021_9eeaa3da/conclusion.md) |
+| `20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_stitched_2008_2021_00b0c3d5` | `Tier3` | `T3B_CrossStock_PeerAttn` | `stitched_2008_2021` | `candidate` | 6.92% | 0.912 | 0.082 | -14.35% | 511% | 11.0d | $22,456 | [conclusion](runs/20261210T103030Z_Tier3_T3B_CrossStock_PeerAttn_stitched_2008_2021_00b0c3d5/conclusion.md) |

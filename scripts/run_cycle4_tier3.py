@@ -136,39 +136,71 @@ def main() -> int:
     dev_panel = _slice_panel(panel_pre2022, "2000-01-03", "2017-12-29")
     engine = BacktestEngine(macro_fred_daily=macro_df, benchmarks_daily=benchmarks_df)
 
-    print("[Cycle 4] 1/4 Tuning T3A_Compact_TCN_GRU ONCE on Dev Purged 5-Fold CV (16 trials)...")
-    best_t3a = tune_t3a_on_dev_purged_cv(dev_panel, macro_df, engine, n_trials=16)
-    print("  -> Best T3A params:", best_t3a)
+    tier3_dir = MODELS_DIR / "tier3"
+    tier3_dir.mkdir(parents=True, exist_ok=True)
+    cached_pkl = tier3_dir / "wfo_2008_2021_containers.pkl"
+    cached_json = tier3_dir / "best_params_tier3.json"
 
-    print("[Cycle 4] 2/4 Tuning T3B_CrossStock_PeerAttn ONCE on Dev Purged 5-Fold CV (16 trials)...")
-    best_t3b = tune_t3b_on_dev_purged_cv(dev_panel, macro_df, engine, n_trials=16)
-    print("  -> Best T3B params:", best_t3b)
+    if cached_pkl.exists() and cached_json.exists():
+        print("[Cycle 4] Resuming from saved 5-seed 2008..2021 WFO checkpoint in models/tier3/...", flush=True)
+        meta_saved = json.loads(cached_json.read_text(encoding="utf-8"))
+        best_t3a = meta_saved["T3A"]
+        best_t3b = meta_saved["T3B"]
+        with cached_pkl.open("rb") as fh:
+            saved_c = pickle.load(fh)
+        wfo_3a = saved_c["T3A_Compact_TCN_GRU"]
+        wfo_3b = saved_c["T3B_CrossStock_PeerAttn"]
+        models_3a = wfo_3a.models_by_year
+        models_3b = wfo_3b.models_by_year
+    else:
+        print("[Cycle 4] 1/4 Tuning T3A_Compact_TCN_GRU ONCE on Dev Purged 5-Fold CV (16 trials)...")
+        best_t3a = tune_t3a_on_dev_purged_cv(dev_panel, macro_df, engine, n_trials=16)
+        print("  -> Best T3A params:", best_t3a)
 
-    print(f"[Cycle 4] 3/4 Training 5-seed ({list(ENSEMBLE_SEEDS)}) Expanding WFO ensembles (2008..2021)...")
-    dates = panel_pre2022.index.get_level_values("date").unique().sort_values()
-    wfo_splits = generate_annual_wfo_splits(dates, start_oos_year=2008, end_oos_year=2021, horizon_days=20, allow_final_oos=False)
+        print("[Cycle 4] 2/4 Tuning T3B_CrossStock_PeerAttn ONCE on Dev Purged 5-Fold CV (16 trials)...")
+        best_t3b = tune_t3b_on_dev_purged_cv(dev_panel, macro_df, engine, n_trials=16)
+        print("  -> Best T3B params:", best_t3b)
 
-    kw_3a = {k: v for k, v in best_t3a.items() if k != "best_cv_sharpe"}
-    kw_3a["seeds"] = ENSEMBLE_SEEDS
-    kw_3b = {k: v for k, v in best_t3b.items() if k != "best_cv_sharpe"}
-    kw_3b["seeds"] = ENSEMBLE_SEEDS
+        print(f"[Cycle 4] 3/4 Training 5-seed ({list(ENSEMBLE_SEEDS)}) Expanding WFO ensembles (2008..2021)...")
+        dates = panel_pre2022.index.get_level_values("date").unique().sort_values()
+        wfo_splits = generate_annual_wfo_splits(dates, start_oos_year=2008, end_oos_year=2021, horizon_days=20, allow_final_oos=False)
 
-    models_3a: dict[int, T3A_Compact_TCN_GRU] = {}
-    models_3b: dict[int, T3B_CrossStock_PeerAttn] = {}
-    for wf in wfo_splits:
-        yr = int(wf.test_dates[0].year)
-        tr_p = panel_pre2022.loc[panel_pre2022.index.get_level_values("date").isin(wf.train_dates)]
-        m3a = T3A_Compact_TCN_GRU(name="T3A_Compact_TCN_GRU", **kw_3a)
-        m3a.fit(tr_p, macro_df)
-        models_3a[yr] = m3a
+        kw_3a = {k: v for k, v in best_t3a.items() if k != "best_cv_sharpe"}
+        kw_3a["seeds"] = ENSEMBLE_SEEDS
+        kw_3b = {k: v for k, v in best_t3b.items() if k != "best_cv_sharpe"}
+        kw_3b["seeds"] = ENSEMBLE_SEEDS
 
-        m3b = T3B_CrossStock_PeerAttn(name="T3B_CrossStock_PeerAttn", **kw_3b)
-        m3b.fit(tr_p, macro_df)
-        models_3b[yr] = m3b
-        print(f"  -> Trained 5-seed T3A ({m3a._param_count:,} params) & T3B ({m3b._param_count:,} params) for WFO year {yr}")
+        models_3a = {}
+        models_3b = {}
+        for wf in wfo_splits:
+            yr = int(wf.test_dates[0].year)
+            tr_p = panel_pre2022.loc[panel_pre2022.index.get_level_values("date").isin(wf.train_dates)]
+            m3a = T3A_Compact_TCN_GRU(name="T3A_Compact_TCN_GRU", **kw_3a)
+            m3a.fit(tr_p, macro_df)
+            models_3a[yr] = m3a
 
-    wfo_3a = SequenceWalkForwardContainer("T3A_Compact_TCN_GRU", "Tier3", "dl_pytorch", models_3a, kw_3a)
-    wfo_3b = SequenceWalkForwardContainer("T3B_CrossStock_PeerAttn", "Tier3", "dl_pytorch", models_3b, kw_3b)
+            m3b = T3B_CrossStock_PeerAttn(name="T3B_CrossStock_PeerAttn", **kw_3b)
+            m3b.fit(tr_p, macro_df)
+            models_3b[yr] = m3b
+            print(f"  -> Trained 5-seed T3A ({m3a._param_count:,} params) & T3B ({m3b._param_count:,} params) for WFO year {yr}")
+
+        wfo_3a = SequenceWalkForwardContainer("T3A_Compact_TCN_GRU", "Tier3", "dl_pytorch", models_3a, kw_3a)
+        wfo_3b = SequenceWalkForwardContainer("T3B_CrossStock_PeerAttn", "Tier3", "dl_pytorch", models_3b, kw_3b)
+
+        cached_json.write_text(
+            json.dumps(
+                {
+                    "T3A": best_t3a,
+                    "T3A_param_count": models_3a[2021]._param_count,
+                    "T3B": best_t3b,
+                    "T3B_param_count": models_3b[2021]._param_count,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        with cached_pkl.open("wb") as fh:
+            pickle.dump({"T3A_Compact_TCN_GRU": wfo_3a, "T3B_CrossStock_PeerAttn": wfo_3b}, fh)
 
     # Zero-shot variable-N_t verification on 55-stock subset (proving permutation equivariance & no stock-IDs!)
     tickers_55 = sorted(panel_pre2022.index.get_level_values("ticker").unique().tolist())[:-1]
@@ -177,23 +209,6 @@ def main() -> int:
     sig_55 = wfo_3b.precompute_signals(sub_55, macro_df)
     assert sig_55.shape[1] == 55 and not sig_55.isna().any().any(), "Zero-shot N_t=55 check failed on T3B!"
     print("[Cycle 4] Verified T3B zero-shot N_t=55 inference OK!")
-
-    tier3_dir = MODELS_DIR / "tier3"
-    tier3_dir.mkdir(parents=True, exist_ok=True)
-    (tier3_dir / "best_params_tier3.json").write_text(
-        json.dumps(
-            {
-                "T3A": best_t3a,
-                "T3A_param_count": models_3a[2021]._param_count,
-                "T3B": best_t3b,
-                "T3B_param_count": models_3b[2021]._param_count,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    with (tier3_dir / "wfo_2008_2021_containers.pkl").open("wb") as fh:
-        pickle.dump({"T3A_Compact_TCN_GRU": wfo_3a, "T3B_CrossStock_PeerAttn": wfo_3b}, fh)
 
     splits = load_splits_config()["splits"]
     windows = [

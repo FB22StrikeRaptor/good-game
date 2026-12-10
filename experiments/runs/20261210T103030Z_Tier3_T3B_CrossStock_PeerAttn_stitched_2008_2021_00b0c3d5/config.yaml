@@ -1,0 +1,27 @@
+strategy_name: T3B_CrossStock_PeerAttn
+tier: Tier3
+family: dl_pytorch
+apply_overlay: true
+split_name: stitched_2008_2021
+role: candidate
+start_date: '2008-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  d_model: 48
+  dropout: 0.44599409256014005
+  softmax_temp: 1.2643854519106072
+  lambda_turn: 0.10684914145603876
+  lambda_conc: 0.6773881251229641
+  lr: 0.0009242505814997825
+  weight_decay: 0.03624002520312367
+  n_heads: 4
+  epochs: 24
+  seeds:
+  - 42
+  - 137
+  - 256
+  - 512
+  - 1024
+extra: {}
