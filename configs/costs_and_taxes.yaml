@@ -1,0 +1,67 @@
+# Locked Institutional Execution, Portfolio Overlay, Tax, and $10k IBKR Pro Parameters
+
+institutional:
+  initial_nav_usd: 100000.0
+  one_way_cost_bps: 5.0          # 10.0 bps round-trip base cost
+  round_trip_cost_bps: 10.0
+  cost_sweep_rt_bps: [0.0, 2.0, 5.0, 10.0, 15.0, 25.0]
+  idle_cash_series: "DTB3"
+
+overlay:
+  max_stock_weight: 0.08
+  max_cluster_weight: 0.20
+  max_sector_weight: 0.30
+  drift_ceiling_stock: 0.095
+  drift_ceiling_cluster: 0.23
+  drift_ceiling_sector: 0.34
+  min_active_stocks_full_invest: 8
+  low_breadth_max_gross_equity: 0.50
+  no_trade_band_nav: 0.015
+  min_hold_days: 5
+  emergency_stop_eod_pct: -0.08
+  dd_throttle_start: -0.10
+  dd_throttle_full: -0.15
+  dd_throttle_min_gross_equity: 0.50
+  dd_recovery_ema_days: 20
+
+taxable_retail:
+  stcg_rate: 0.32                # <= 252 trading days held
+  ltcg_rate: 0.15                # > 252 trading days held
+  ltcg_min_trading_days: 253
+  qualified_div_rate: 0.15       # >= 43 trading days in holding episode (IRS 61-day window)
+  ordinary_div_rate: 0.32
+  qualified_div_min_episode_days: 43
+  spinoff_div_ratio_threshold: 0.05  # Div_t / Close_{t-1} > 0.05 exempt from div tax & div_yield_ttm
+  tbill_interest_federal_rate: 0.24
+  overnight_exdiv_only: true
+
+ibkr_pro_10k:
+  initial_nav_usd: 10000.0
+  min_order_usd: 250.0
+  min_order_nav_frac: 0.015
+  fractional_precision: 0.0001
+  plans:
+    tiered:
+      per_share: 0.0035
+      min_commission: 0.35
+      max_pct_trade: 0.01
+      passthrough_per_share: 0.0020
+      passthrough_min: 0.01
+      one_way_slippage_bps: 2.5
+    fixed:
+      per_share: 0.0050
+      min_commission: 1.00
+      max_pct_trade: 0.01
+      passthrough_per_share: 0.0
+      passthrough_min: 0.0
+      one_way_slippage_bps: 2.5
+  cash_modes:
+    raw_ibkr_cash:
+      zero_interest_tier_usd: 10000.0
+      full_tier_nav_usd: 100000.0
+      ibkr_spread_pct: 0.50
+    shv_sweep:
+      min_transfer_usd: 500.0
+      etf_expense_ratio_pct: 0.09
+      etf_one_way_spread_bps: 1.0
+      etf_share_price_approx: 110.0

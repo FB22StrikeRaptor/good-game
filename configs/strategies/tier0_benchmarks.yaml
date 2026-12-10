@@ -1,0 +1,22 @@
+tier: Tier0
+strategies:
+  B0_SPY_TR:
+    class: B0_BuyHold_SingleETF
+    etf_ticker: SPY
+    apply_overlay: false
+    description: "100% passive S&P 500 ETF (SPY) total-return buy-and-hold"
+  B0_Anchor6_BH:
+    class: B0_SixStock_BuyHold
+    basket: ["KO", "PEP", "PG", "JNJ", "WMT", "MCD"]
+    apply_overlay: false
+    description: "Equal initial $1,667/each passive buy-and-hold in 6 iconic household Dividend Aristocrats"
+  B1_EW56_TR:
+    class: B1_EW_Rebalanced
+    apply_overlay: false
+    description: "Equal-weight 56-stock primary blue-chip universe, rebalanced monthly at 10 bps RT cost"
+  B2_VT_EW56:
+    class: B2_VT_EW
+    target_vol: 0.10
+    gross_no_trade_band: 0.025
+    apply_overlay: false
+    description: "10% annualized volatility-managed EW_56 + DTB3 cash with 2.5% gross no-trade band"

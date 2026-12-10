@@ -1,0 +1,59 @@
+tier: Tier1
+strategies:
+  T1A_MR_TrendFilter:
+    class: T1A_MR_TrendFilter
+    family: mean_reversion
+    params:
+      rsi2_thresh: 15.0
+      ibs3_thresh: 0.25
+      bbz_thresh: -1.5
+      min_score: 2
+      rel_126d_floor: -0.15
+      vix_cap: 40.0
+      use_filing_gap_guard: true
+      k_max: 12
+      max_hold_days: 20
+      exit_bbz: 0.50
+  T1A_MR_NoFilingGuard:
+    class: T1A_MR_TrendFilter
+    family: mean_reversion
+    params:
+      rsi2_thresh: 15.0
+      ibs3_thresh: 0.25
+      bbz_thresh: -1.5
+      min_score: 2
+      rel_126d_floor: -0.15
+      vix_cap: 40.0
+      use_filing_gap_guard: false
+      k_max: 12
+      max_hold_days: 20
+      exit_bbz: 0.50
+  T1B_PeerCluster_RV:
+    class: T1B_PeerCluster_RV
+    family: peer_rv
+    params:
+      entry_z: -1.0
+      exit_z: 0.25
+      div_guard_z252: -2.0
+      ou_min: 5.0
+      ou_max: 50.0
+      min_hold_days: 10
+      max_hold_days: 45
+      softmax_beta: 1.5
+      target_vol: 0.105
+  T1C_DualMom_VolTarget:
+    class: T1C_DualMom_VolTarget
+    family: trend_momentum
+    params:
+      k_top: 18
+      k_hold: 26
+      target_vol: 0.10
+      rebalance_mode: biweekly
+  T1D_ResidMom_LowVol:
+    class: T1D_ResidMom_LowVol
+    family: trend_momentum
+    params:
+      k_top: 20
+      k_hold: 28
+      breadth_floor: 0.40
+      target_vol: 0.10
