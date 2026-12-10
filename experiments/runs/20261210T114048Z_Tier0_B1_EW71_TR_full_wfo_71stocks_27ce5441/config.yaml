@@ -1,0 +1,12 @@
+strategy_name: B1_EW71_TR
+tier: Tier0
+family: benchmark
+apply_overlay: false
+split_name: full_wfo_71stocks
+role: stress_test
+start_date: '2008-01-02'
+end_date: '2026-12-08'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params: {}
+extra: {}

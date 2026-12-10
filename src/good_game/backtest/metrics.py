@@ -40,8 +40,8 @@ def compute_portfolio_metrics(
     sharpe = float(np.sqrt(252.0) * exc.mean() / exc_std) if exc_std > 1e-12 else 0.0
 
     downside_sq = np.minimum(0.0, exc.to_numpy()) ** 2
-    downside_dev = float(np.sqrt(252.0 * np.mean(downside_sq)))
-    sortino = float((np.sqrt(252.0) * exc.mean()) / downside_dev) if downside_dev > 1e-12 else 0.0
+    downside_dev_daily = float(np.sqrt(np.mean(downside_sq)))
+    sortino = float(np.sqrt(252.0) * exc.mean() / downside_dev_daily) if downside_dev_daily > 1e-12 else 0.0
 
     peak = nav.cummax()
     dd_pct = (nav / peak) - 1.0

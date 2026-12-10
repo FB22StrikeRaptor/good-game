@@ -1,0 +1,22 @@
+strategy_name: T5_Orthogonal_Ensemble
+tier: Tier5
+family: ensemble
+apply_overlay: true
+split_name: final_oos_delay_t2
+role: stress_test
+start_date: '2022-01-03'
+end_date: '2026-12-08'
+one_way_cost_bps: 5.0
+exec_delay_days: 2
+strategy_params:
+  sleeve_names:
+  - T1D_ResidMom_LowVol
+  - T1A_MR_TrendFilter
+  - T3A_Compact_TCN_GRU
+  sleeve_weights:
+    T1D_ResidMom_LowVol: 0.403098
+    T1A_MR_TrendFilter: 0.3
+    T3A_Compact_TCN_GRU: 0.296902
+  target_vol: 0.12
+  rebalance_mode: monthly
+extra: {}

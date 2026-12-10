@@ -1,0 +1,19 @@
+strategy_name: B0_Anchor6_BH
+tier: Tier0
+family: benchmark
+apply_overlay: false
+split_name: full_wfo_2008_2026
+role: benchmark
+start_date: '2008-01-02'
+end_date: '2026-12-08'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  basket:
+  - KO
+  - PEP
+  - PG
+  - JNJ
+  - WMT
+  - MCD
+extra: {}

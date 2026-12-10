@@ -1,0 +1,17 @@
+champion_name: T5_Orthogonal_Ensemble
+frozen_before_final_oos: true
+sleeves:
+  Sleeve_A_Trend_Mom:
+    strategy: T1D_ResidMom_LowVol
+    weight: 0.403098
+  Sleeve_B_MR_PeerRV:
+    strategy: T1A_MR_TrendFilter
+    weight: 0.3
+  Sleeve_C_ML_DL:
+    strategy: T3A_Compact_TCN_GRU
+    weight: 0.296902
+target_vol: 0.12
+rebalance_mode: monthly
+pre_oos_val_sharpe: 0.939081
+pre_oos_stitched_sharpe: 0.834282
+pbo_2008_2021: 0.299689

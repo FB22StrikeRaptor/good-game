@@ -1,0 +1,16 @@
+strategy_name: T4B_ChronosT5_VolSizer
+tier: Tier4
+family: tsfm_prospective
+apply_overlay: true
+split_name: prospective_2024_03_2026_12
+role: stress_test
+start_date: '2024-03-01'
+end_date: '2026-12-08'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  q90_col: chronos_t5_vol_q90
+  width_col: chronos_t5_vol_width
+  min_valid_date: '2024-03-01'
+  target_vol: 0.115
+extra: {}

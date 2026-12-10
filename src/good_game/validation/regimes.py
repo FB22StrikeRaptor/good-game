@@ -24,7 +24,7 @@ def compute_six_regime_attribution(
     """
     idx = net_returns.index
     spy_ac = benchmarks_daily["SPY_adj_close"]
-    spy_bull = (spy_ac > spy_ac.rolling(200, min_periods=50).mean()).shift(1).reindex(idx).fillna(True)
+    spy_bull = (spy_ac > spy_ac.rolling(200, min_periods=50).mean()).shift(1).reindex(idx).fillna(True).astype(bool)
 
     m = macro_fred_daily.reindex(idx)
     vix = m["VIXCLS"]

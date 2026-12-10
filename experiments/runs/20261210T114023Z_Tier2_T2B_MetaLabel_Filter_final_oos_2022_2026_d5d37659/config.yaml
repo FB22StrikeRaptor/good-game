@@ -1,0 +1,19 @@
+strategy_name: T2B_MetaLabel_Filter
+tier: Tier2
+family: mean_reversion
+apply_overlay: true
+split_name: final_oos_2022_2026
+role: candidate
+start_date: '2022-01-03'
+end_date: '2026-12-08'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  max_depth: 4
+  n_estimators: 180
+  learning_rate: 0.05411796592290353
+  reg_lambda: 17.190968279451166
+  min_child_samples: 120
+  prob_thresh: 0.5780057309632315
+  seed: 42
+extra: {}
