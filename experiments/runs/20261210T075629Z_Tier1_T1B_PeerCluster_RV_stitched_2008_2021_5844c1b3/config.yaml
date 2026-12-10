@@ -1,0 +1,21 @@
+strategy_name: T1B_PeerCluster_RV
+tier: Tier1
+family: peer_rv
+apply_overlay: true
+split_name: stitched_2008_2021
+role: candidate
+start_date: '2008-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  entry_z: -0.85
+  exit_z: 0.4
+  div_guard_z252: -2.0
+  ou_min: 5.0
+  ou_max: 65.0
+  min_hold_days: 20
+  max_hold_days: 60
+  softmax_beta: 1.2
+  target_vol: 0.115
+extra: {}

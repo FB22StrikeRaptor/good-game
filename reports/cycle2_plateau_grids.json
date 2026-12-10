@@ -1,0 +1,130 @@
+{
+  "T1A_MR_TrendFilter": {
+    "row_param": "rsi2_thresh",
+    "row_values": [
+      12.0,
+      15.0,
+      18.0
+    ],
+    "col_param": "bbz_thresh",
+    "col_values": [
+      -1.8,
+      -1.5,
+      -1.2
+    ],
+    "sharpe_matrix": [
+      [
+        0.6526,
+        0.6353,
+        0.4932
+      ],
+      [
+        0.546,
+        0.5265,
+        0.4863
+      ],
+      [
+        0.5991,
+        0.5676,
+        0.5118
+      ]
+    ],
+    "min_retention_vs_center": 0.9236
+  },
+  "T1B_PeerCluster_RV": {
+    "row_param": "entry_z",
+    "row_values": [
+      -1.0,
+      -0.85,
+      -0.7
+    ],
+    "col_param": "max_hold_days",
+    "col_values": [
+      40,
+      50,
+      60
+    ],
+    "sharpe_matrix": [
+      [
+        0.4151,
+        0.4295,
+        0.4295
+      ],
+      [
+        0.4347,
+        0.4571,
+        0.4571
+      ],
+      [
+        0.4633,
+        0.4563,
+        0.4563
+      ]
+    ],
+    "min_retention_vs_center": 0.9081
+  },
+  "T1C_DualMom_VolTarget": {
+    "row_param": "k_top",
+    "row_values": [
+      15,
+      18,
+      22
+    ],
+    "col_param": "target_vol",
+    "col_values": [
+      0.095,
+      0.115,
+      0.135
+    ],
+    "sharpe_matrix": [
+      [
+        0.6903,
+        0.6265,
+        0.6425
+      ],
+      [
+        0.7598,
+        0.7172,
+        0.6592
+      ],
+      [
+        0.7412,
+        0.703,
+        0.6603
+      ]
+    ],
+    "min_retention_vs_center": 0.8735
+  },
+  "T1D_ResidMom_LowVol": {
+    "row_param": "k_top",
+    "row_values": [
+      16,
+      20,
+      24
+    ],
+    "col_param": "target_vol",
+    "col_values": [
+      0.095,
+      0.115,
+      0.135
+    ],
+    "sharpe_matrix": [
+      [
+        1.0861,
+        0.98,
+        0.9927
+      ],
+      [
+        1.1471,
+        1.1264,
+        1.0249
+      ],
+      [
+        1.1324,
+        1.1826,
+        1.1156
+      ]
+    ],
+    "min_retention_vs_center": 0.87
+  }
+}

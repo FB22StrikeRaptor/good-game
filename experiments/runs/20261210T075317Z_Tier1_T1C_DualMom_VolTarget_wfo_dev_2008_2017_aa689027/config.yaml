@@ -1,0 +1,16 @@
+strategy_name: T1C_DualMom_VolTarget
+tier: Tier1
+family: trend_momentum
+apply_overlay: true
+split_name: wfo_dev_2008_2017
+role: candidate
+start_date: '2008-01-02'
+end_date: '2017-12-29'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  k_top: 18
+  k_hold: 30
+  target_vol: 0.115
+  rebalance_mode: monthly
+extra: {}

@@ -23,7 +23,7 @@ class OverlayConfig:
     min_position_weight: float = 0.016
     min_hold_days: int = 5
     emergency_stop_eod_pct: float = -0.08
-    max_portfolio_vol_ann: float = 0.12
+    max_portfolio_vol_ann: float = 0.15
     dd_throttle_start: float = -0.10
     dd_throttle_full: float = -0.15
     dd_throttle_min_gross_equity: float = 0.50
@@ -46,60 +46,93 @@ def project_target_caps_numba(
     gross_cap: float = 1.0,
 ) -> np.ndarray:
     """
-    Deterministic projection of desired weights onto exact institutional caps:
-      1. Non-negative & drop dust < min_pos_w (prevents micro-stubs < 1.5% NAV).
-      2. Single-stock cap <= 8.0%.
-      3. Peer-cluster sum <= 20.0%.
-      4. GICS sector sum <= 30.0%.
-      5. Gross equity cap <= gross_cap (<= 1.0, or throttled during drawdowns).
-      6. Low-breadth rule: if 0 < active_stocks < 8 and sum(w) > 50%, scale sum(w) -> 50%.
+    Water-filling deterministic projection onto institutional concentration caps:
+      1. Non-negative & drop dust < min_pos_w.
+      2. Iteratively enforces single-stock <= 8%, cluster <= 20%, sector <= 30% while
+         redistributing capped excess across uncapped holdings so desired gross equity
+         is not stranded in dead cash when Consumer Staples hits its 30% sector cap!
+      3. Final strict clamp pass guarantees exact <= 8% / <= 20% / <= 30% / <= gross_cap.
     """
     n = len(raw_w)
     w = np.zeros(n, dtype=np.float64)
+    raw_desired_sum = 0.0
+    active_cnt = 0
     for i in range(n):
         v = raw_w[i]
         if v >= min_pos_w:
-            w[i] = min(v, max_stock)
-
-    # Cluster cap
-    c_sums = np.zeros(n_clusters, dtype=np.float64)
-    for i in range(n):
-        c_sums[cluster_ids[i]] += w[i]
-    for i in range(n):
-        cs = c_sums[cluster_ids[i]]
-        if cs > max_cluster + 1e-12:
-            w[i] *= max_cluster / cs
-
-    # Sector cap
-    s_sums = np.zeros(n_sectors, dtype=np.float64)
-    for i in range(n):
-        s_sums[sector_ids[i]] += w[i]
-    for i in range(n):
-        ss = s_sums[sector_ids[i]]
-        if ss > max_sector + 1e-12:
-            w[i] *= max_sector / ss
-
-    # Gross equity cap
-    tot = 0.0
-    active_cnt = 0
-    for i in range(n):
-        if w[i] > 1e-8:
-            tot += w[i]
+            w[i] = v
+            raw_desired_sum += v
             active_cnt += 1
 
     eff_gross_cap = gross_cap
     if 0 < active_cnt < min_breadth and eff_gross_cap > low_breadth_cap:
         eff_gross_cap = low_breadth_cap
+    target_gross = min(eff_gross_cap, raw_desired_sum)
 
+    c_sums = np.zeros(n_clusters, dtype=np.float64)
+    s_sums = np.zeros(n_sectors, dtype=np.float64)
+
+    for _it in range(4):
+        for i in range(n):
+            if w[i] > max_stock:
+                w[i] = max_stock
+
+        c_sums[:] = 0.0
+        for i in range(n):
+            c_sums[cluster_ids[i]] += w[i]
+        for i in range(n):
+            cs = c_sums[cluster_ids[i]]
+            if cs > max_cluster + 1e-12:
+                w[i] *= max_cluster / cs
+
+        s_sums[:] = 0.0
+        for i in range(n):
+            s_sums[sector_ids[i]] += w[i]
+        for i in range(n):
+            ss = s_sums[sector_ids[i]]
+            if ss > max_sector + 1e-12:
+                w[i] *= max_sector / ss
+
+        # Recompute sums & water-fill deficit into uncapped holdings on iterations 0..2
+        if _it < 3:
+            c_sums[:] = 0.0
+            s_sums[:] = 0.0
+            cur_tot = 0.0
+            for i in range(n):
+                c_sums[cluster_ids[i]] += w[i]
+                s_sums[sector_ids[i]] += w[i]
+                cur_tot += w[i]
+            deficit = target_gross - cur_tot
+            if deficit > 1e-4:
+                free_sum = 0.0
+                for i in range(n):
+                    if (
+                        w[i] > 1e-8
+                        and w[i] < max_stock - 1e-4
+                        and c_sums[cluster_ids[i]] < max_cluster - 1e-4
+                        and s_sums[sector_ids[i]] < max_sector - 1e-4
+                    ):
+                        free_sum += w[i]
+                if free_sum > 1e-8:
+                    mult = 1.0 + (deficit / free_sum)
+                    for i in range(n):
+                        if (
+                            w[i] > 1e-8
+                            and w[i] < max_stock - 1e-4
+                            and c_sums[cluster_ids[i]] < max_cluster - 1e-4
+                            and s_sums[sector_ids[i]] < max_sector - 1e-4
+                        ):
+                            w[i] *= mult
+
+    tot = 0.0
+    for i in range(n):
+        if 0.0 < w[i] < min_pos_w:
+            w[i] = 0.0
+        tot += w[i]
     if tot > eff_gross_cap + 1e-12:
         scale = eff_gross_cap / tot
         for i in range(n):
             w[i] *= scale
-
-    # Final pass dropping any position scaled below min_pos_w so no tiny stub is opened
-    for i in range(n):
-        if 0.0 < w[i] < min_pos_w:
-            w[i] = 0.0
 
     return w
 

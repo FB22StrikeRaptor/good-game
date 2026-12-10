@@ -1,0 +1,27 @@
+tier: Tier2
+tuning_protocol:
+  cv_split: "dev_2000_2017 PurgedEmbargoedKFold(n_splits=5, embargo_days=5)"
+  optuna_trials_per_family: 30
+  seed: 42
+  nested_wfo_tuning: false
+strategies:
+  T2A_GBDT_CSRank:
+    backends: ["xgb", "lgb", "cat", "ensemble"]
+    purge_horizon_days: 60
+    search_space:
+      max_depth: [3, 5]
+      n_estimators: [100, 220]
+      learning_rate: [0.02, 0.06]
+      reg_lambda: [5.0, 50.0]
+      min_child_samples: [200, 450]
+      colsample_bytree: [0.50, 0.70]
+      w_horizon_20: [0.30, 0.70]
+  T2B_MetaLabel_Filter:
+    purge_horizon_days: 20
+    search_space:
+      max_depth: [3, 4]
+      n_estimators: [80, 180]
+      learning_rate: [0.02, 0.06]
+      reg_lambda: [10.0, 50.0]
+      min_child_samples: [80, 220]
+      prob_thresh: [0.50, 0.60]

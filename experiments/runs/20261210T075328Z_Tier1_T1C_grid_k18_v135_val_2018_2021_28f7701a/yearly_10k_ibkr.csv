@@ -1,0 +1,5 @@
+year,starting_nav_usd,ending_nav_usd,annual_return_pct,gross_profit_usd,dividends_collected_usd,ibkr_commissions_usd,slippage_usd,cash_etf_interest_usd,estimated_tax_usd,ending_after_tax_est_usd,worst_intrayear_dd_usd,worst_intrayear_dd_pct,order_count
+2018,10000.0,10004.69,0.05,-107.36,169.39,59.01,19.31,20.99,35.53,9969.17,-1267.88,-11.68,162
+2019,10004.69,11089.41,10.84,883.3,210.94,33.34,9.79,33.61,46.04,11007.85,-463.51,-4.11,92
+2020,11089.41,11156.25,0.6,-22.83,153.64,54.65,14.81,5.48,28.97,11045.71,-1550.53,-13.47,151
+2021,11156.25,13232.54,18.61,1931.55,200.47,41.63,14.1,0.0,235.2,12886.8,-911.78,-7.33,115

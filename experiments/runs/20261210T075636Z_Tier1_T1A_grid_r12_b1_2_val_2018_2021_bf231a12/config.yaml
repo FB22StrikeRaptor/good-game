@@ -1,0 +1,24 @@
+strategy_name: T1A_grid_r12_b1.2
+tier: Tier1
+family: mean_reversion
+apply_overlay: true
+split_name: val_2018_2021
+role: plateau_diagnostic
+start_date: '2018-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  rsi2_thresh: 12.0
+  ibs3_thresh: 0.25
+  bbz_thresh: -1.2
+  min_score: 2
+  rel_126d_floor: -0.15
+  vix_cap: 40.0
+  use_filing_gap_guard: true
+  k_max: 12
+  min_mr_hold_days: 16
+  max_hold_days: 38
+  exit_bbz: 0.85
+  slot_target_weight: 0.078
+extra: {}

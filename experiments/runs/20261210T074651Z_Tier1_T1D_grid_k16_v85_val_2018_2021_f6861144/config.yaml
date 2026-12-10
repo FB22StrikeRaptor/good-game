@@ -1,0 +1,16 @@
+strategy_name: T1D_grid_k16_v85
+tier: Tier1
+family: trend_momentum
+apply_overlay: true
+split_name: val_2018_2021
+role: plateau_diagnostic
+start_date: '2018-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  k_top: 16
+  k_hold: 24
+  breadth_floor: 0.4
+  target_vol: 0.085
+extra: {}

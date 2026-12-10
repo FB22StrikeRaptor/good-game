@@ -1,0 +1,23 @@
+strategy_name: T1A_MR_TrendFilter
+tier: Tier1
+family: mean_reversion
+apply_overlay: true
+split_name: wfo_dev_2008_2017
+role: candidate
+start_date: '2008-01-02'
+end_date: '2017-12-29'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  rsi2_thresh: 15.0
+  ibs3_thresh: 0.25
+  bbz_thresh: -1.5
+  min_score: 2
+  rel_126d_floor: -0.15
+  vix_cap: 40.0
+  use_filing_gap_guard: true
+  k_max: 12
+  max_hold_days: 20
+  exit_bbz: 0.5
+  slot_target_weight: 0.075
+extra: {}

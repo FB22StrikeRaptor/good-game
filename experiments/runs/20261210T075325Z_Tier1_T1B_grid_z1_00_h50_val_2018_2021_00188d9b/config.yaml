@@ -1,0 +1,21 @@
+strategy_name: T1B_grid_z1.00_h50
+tier: Tier1
+family: peer_rv
+apply_overlay: true
+split_name: val_2018_2021
+role: plateau_diagnostic
+start_date: '2018-01-02'
+end_date: '2021-12-31'
+one_way_cost_bps: 5.0
+exec_delay_days: 1
+strategy_params:
+  entry_z: -1.0
+  exit_z: 0.35
+  div_guard_z252: -2.0
+  ou_min: 5.0
+  ou_max: 65.0
+  min_hold_days: 15
+  max_hold_days: 50
+  softmax_beta: 1.2
+  target_vol: 0.115
+extra: {}
