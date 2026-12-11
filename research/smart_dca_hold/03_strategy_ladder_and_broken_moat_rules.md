@@ -177,8 +177,10 @@ Regardless of whether a zero-retraining `Tier 1` rule or low-maintenance `Tier 2
     --universe primary_56 `
     --mode broken_moat_guard `
     --tax-lens eu_w8ben_lt `
-    --holdings-file configs/sample_holdings.json
+    --holdings-file configs/smart_dca/sample_holdings.json `
+    --refresh-live   # Optional: pulls latest post-2026 yfinance + FRED closes into data/live_cache/ without touching frozen data/clean/!
 ```
+*(When `--refresh-live` is omitted, the CLI runs deterministically offline in `< 2s` from `data/clean/`.)*
 
 ### Required Human-Readable & JSON Outputs (`reports/smart_dca/latest_buy_to_hold_scan.md` & `.json`)
 1. **Pre-Order Sanity Check Banner:** Verifies latest completed NYSE bar date, `56/56` ticker bar integrity, split/dividend corporate-action checks, and lagged FRED `DTB3` / `DGS10` / `VIXCLS` status.

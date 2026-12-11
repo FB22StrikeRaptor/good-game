@@ -60,7 +60,7 @@ d:\Projects\good-game\
 │   ├── run_dca_cycle4_tier3_gpu.py          # 5-Seed RTX 5090 Quantile/Survival Net + Occam's Razor Selection Gate
 │   ├── run_dca_cycle5_final_eval.py         # Freeze Champion, run GPU 10k bootstrap/delisting, unlock 2022-2026 ONCE
 │   ├── build_smart_dca_html_report.py       # Standalone interactive HTML report builder
-│   └── scan_buy_to_hold_signals.py          # <2s Daily Operational "What To Buy Today / This Month" CLI
+│   └── scan_buy_to_hold_signals.py          # <2s Offline + `--refresh-live` (`data/live_cache/`) Operational CLI
 ├── tests/
 │   ├── test_anti_leakage_and_accounting.py  # [PRESERVED INTACT] 7/7 passing Phase 2 tests
 │   └── test_smart_dca_leakage_and_cashflows.py # [NEW] 8 mandatory Track B anti-leakage, cashflow & 3-lens tax tests
@@ -86,7 +86,7 @@ d:\Projects\good-game\
         └── figures/*.png
 ```
 
-Also verify `.gitignore` preserves GitHub's `1.0 GB` free Git LFS quota (`802 MB` already used by Phase 2!): keep `/data/features/panel_dca_*.parquet`, `/data/features/panel_edgar_*.parquet`, `/models/smart_dca_*/*.pkl`, `/models/smart_dca_*/*.pt`, `experiments/smart_dca_runs/**/*.parquet`, `*.pt`, `*.pkl`, and `orders_and_moat_exits.csv` gitignored while keeping `config.yaml`, `summary_metrics.json`, `yearly_account_table.csv`, `conclusion.md`, `models/smart_dca_champion/*.json`, and `reports/smart_dca/` git-tracked, and keep per-cycle commits strictly **local** (never auto-pushing LFS binaries mid-run).
+Also verify `.gitignore` preserves GitHub's `1.0 GB` free Git LFS quota (`802 MB` already used by Phase 2!): keep `/data/features/panel_dca_*.parquet`, `/data/features/panel_edgar_*.parquet`, `/data/live_cache/`, `/models/smart_dca_*/*.pkl`, `/models/smart_dca_*/*.pt`, `experiments/smart_dca_runs/**/*.parquet`, `*.pt`, `*.pkl`, and `orders_and_moat_exits.csv` gitignored while keeping `config.yaml`, `summary_metrics.json`, `yearly_account_table.csv`, `conclusion.md`, `models/smart_dca_champion/*.json`, and `reports/smart_dca/` git-tracked, and keep per-cycle commits strictly **local** (never auto-pushing LFS binaries mid-run).
 
 ---
 
@@ -136,7 +136,7 @@ Execute strictly in order, committing a clean git checkpoint after each complete
 - **Cycle 5 (`One-Shot 2022–2026 Holdout Unlock, Paycheck-Timing & GPU 10,000-Path Stress Suite, Signal Bot CLI & Final Plain-English + HTML Report`):**
   1. Run the `RTX 5090` `10,000`-path Politis-Romano Stationary Block Bootstrap + `10,000`-path `-60%` Adversarial Delisting Monte Carlo across cohorts, **PLUS a Paycheck-Day (`1st` vs. `10th` vs. `15th` trading day of month) & `t+2` SEPA Transfer Delay Robustness Check** (proving zero reliance on turn-of-month calendar luck!).
   2. Unlock **`Final-OOS (2022-01-03 → 2026-12-08)` ONCE** (`allow_final_oos=True`) across all frozen tiers (`Tier 0` through `Tier 3` + Champion), evaluating the `60`-month `2022–2026` high-rate shock window, `24` rolling `3y` OOS cohorts, and full `2000–2026` (`324` deposits) / `2008–2026` (`228` deposits) stitched histories across **Track A & Track B** and **all 3 tax lenses**.
-  3. Build and verify **`scripts/scan_buy_to_hold_signals.py`** (`exit code 0` inside `good-game`, `< 2s` runtime, outputting `reports/smart_dca/latest_buy_to_hold_scan.md` & `.json`).
+  3. Build and verify **`scripts/scan_buy_to_hold_signals.py`** (`exit code 0` inside `good-game`, `< 2s` deterministic offline runtime on `data/clean/` PLUS optional `--refresh-live` mode fetching newer `yfinance` + `FRED` closes into `data/live_cache/` without mutating frozen `data/clean/`, outputting `reports/smart_dca/latest_buy_to_hold_scan.md` & `.json`).
   4. Generate 7 high-resolution PNG charts in `reports/smart_dca/figures/` and author both **`reports/smart_dca/final_smart_dca_evaluation.md`** (plain-English 60-second executive verdict first, plain-language metric translations, exact year-by-year IBKR tables across Track A & B, 3-lens tax comparison including EU `W-8BEN` / Lithuanian *Investicinė sąskaita*, fallen-Aristocrat `Mode 1 vs. Mode 2` case studies, retraining ablation verdict, and binding 7-gate scorecard) AND standalone **`reports/smart_dca/final_smart_dca_evaluation.html`**.
 
 ---
@@ -169,7 +169,7 @@ Copy and paste the self-contained `/goal` prompt below into a fresh chat session
 - **Cycle 5 (`GPU 10,000-Path Bootstrap/Delisting + Paycheck-Day Suite, One-Shot 2022–2026 Unlock, Daily Signal Bot CLI & Final Report`):**
   1. Run `gpu_cohort_bootstrap.py` (`10,000` Politis-Romano stationary block-bootstrap paths + `10,000` `-60%` adversarial delisting stress runs on `RTX 5090`), **PLUS the Paycheck-Day (`1st` vs `10th` vs `15th` trading day) & `t+2` SEPA Transfer Delay Robustness Check** (`>= 80%` excess `XIRR` retention required).
   2. Unlock `Final-OOS (2022-01-03 -> 2026-12-08)` ONCE across all frozen strategies (`2022–2026` standalone 60m window, `24` rolling `3y` OOS cohorts, and full `2000–2026` / `2008–2026` rolling `3y / 5y / 10y / Full` cohort matrices across Track A & Track B and all 3 tax lenses).
-  3. Build and verify `scripts/scan_buy_to_hold_signals.py` (`< 2s` runtime inside `good-game`, `exit code 0`, generating clear "What To Buy Today / This Month" IBKR orders, rationale, IBKR Cash Auto-FX reminder, watchlist, and Broken-Moat holding alerts in `reports/smart_dca/latest_buy_to_hold_scan.md` & `.json`).
+  3. Build and verify `scripts/scan_buy_to_hold_signals.py` (`< 2s` deterministic offline runtime inside `good-game` with `exit code 0`, plus optional `--refresh-live` mode pulling latest `yfinance` + `FRED` closes into `data/live_cache/` without mutating frozen `data/clean/`, generating clear "What To Buy Today / This Month" IBKR orders, rationale, IBKR Cash Auto-FX reminder, watchlist, and Broken-Moat holding alerts in `reports/smart_dca/latest_buy_to_hold_scan.md` & `.json`).
   4. Generate visual charts in `reports/smart_dca/figures/` and write both `reports/smart_dca/final_smart_dca_evaluation.md` (plain-English 60-second summary first, plain-language metric guide, head-to-head vs Blind `SPY` & Blue-Chip DCA, Track A `$500/mo` & Track B `$10k + $500/mo` year-by-year IBKR statements, Pre-Tax vs US Retail vs EU `W-8BEN` / *Investicinė sąskaita* comparison, Mode 1 vs Mode 2 fallen-Aristocrat case studies on `MMM, T, VFC, INTC, GE, XRX`, retraining-overhead verdict, and binding 7-gate Go/Iterate/Reject scorecard) and standalone `reports/smart_dca/final_smart_dca_evaluation.html`.
 
 ### Completion Criteria

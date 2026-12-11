@@ -9,6 +9,7 @@ experiments/runs/**/trades_episodes.csv
 # so GitHub's 1.0 GB free Git LFS quota is preserved while configs, JSONs, yearly CSVs & reports stay tracked
 /data/features/panel_dca_*.parquet
 /data/features/panel_edgar_*.parquet
+/data/live_cache/
 /models/smart_dca_champion/*.pkl
 /models/smart_dca_champion/*.pt
 /models/smart_dca_tier2/*.pkl
